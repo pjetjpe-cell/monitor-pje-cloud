@@ -175,3 +175,16 @@ Passo a passo de cada quarta:
    Nunca commitar a base.
 
 Nunca inventar movimentação: se a leitura falhou, o e-mail diz que falhou.
+
+## Ativador de atualização processual (30/11/2026)
+
+`ferramentas/pje/estagio.mjs` + `ativador.mjs` leem a varredura da Consulta Pública e dizem, por processo:
+fase (inicial / emenda / citação em curso / citada com prazo de contestação / contestado sem réplica /
+réplica feita / aguarda julgamento / desistência / encerrado), liminar (deferida, em parte, indeferida,
+sem decisão), custas, citação (expedida, mandado devolvido, citação expressa) com **prazo de revelia
+estimado em 15 dias úteis**, contestação, réplica e a próxima providência. Alerta quando está conclusos há
+mais de 30 dias sem decisão. Testes: `node ferramentas/testes/test_estagio.mjs`.
+
+Varredura sem o PC do escritório: `ferramentas/pje/nuvem/` (ver README). Limite declarado: a consulta
+pública não mostra guia, boleto nem comprovante de custas; custas só saem do que o juiz escreveu.
+A base de dados e as planilhas têm dados de cliente: Drive privado (pjetjpe@gmail.com), nunca o repositório.
