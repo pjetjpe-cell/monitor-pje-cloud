@@ -5,7 +5,10 @@ const [,, de, ate] = process.argv;  // saída: varredura.json no diretório atua
 const arg = (k) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : ''; };
 const ADV = arg('adv').split(',').filter(Boolean).map((x) => { const [n, o] = x.split('='); return [n.trim(), o.replace(/\D/g, ''), '']; });
 const EXTRA = arg('extra').split(',').filter(Boolean).map((x) => { const [n, p] = x.split('='); return [n.trim(), p.trim()]; });
-if (!ADV.length) { console.error('uso: node varrer.mjs <de dd/mm/aaaa> <até dd/mm/aaaa> --adv "Nome=OAB,..." [--extra "Nome=numero,..."]'); process.exit(1); }
+// --lista arquivo.json  =  [{adv, numero}, ...]: lê esses processos pelo número (sem busca por OAB); serve para ler a base inteira.
+const LISTA = arg('lista') ? JSON.parse(fs.readFileSync(arg('lista'), 'utf8')) : [];
+for (const x of LISTA) EXTRA.push([x.adv, x.numero, 'lista']);
+if (!ADV.length && !LISTA.length) { console.error('uso: node varrer.mjs <de dd/mm/aaaa> <até dd/mm/aaaa> --adv "Nome=OAB,..." [--extra "Nome=numero,..."] | --lista arquivo.json'); process.exit(1); }
 const ARQ = 'varredura.json';
 let res; try { res = JSON.parse(fs.readFileSync(ARQ, 'utf8')); } catch { res = { busca: {}, detalhes: {}, extra: {}, erros: [] }; }
 const salvar = () => fs.writeFileSync(ARQ, JSON.stringify(res, null, 1));
@@ -44,7 +47,7 @@ for (const [nome, num, letra] of ADV) {
 }
 const alvos = [];
 for (const [nome, r] of Object.entries(res.busca)) for (const l of r.linhas) alvos.push({ adv: nome, ...l });
-for (const [nome, n] of EXTRA) { if (!res.extra[n]) { const l = await tentar('extra ' + n, () => buscarNumero(n)); if (l) { res.extra[n] = { adv: nome, ...l }; salvar(); } else res.erros.push('extra ' + n); await dorme(8000); } if (res.extra[n]) alvos.push(res.extra[n]); }
+for (const [nome, n, origem] of EXTRA) { if (!res.extra[n]) { const l = await tentar('extra ' + n, () => buscarNumero(n)); if (l) { res.extra[n] = { adv: nome, origem, ...l }; salvar(); } else res.erros.push('extra ' + n); await dorme(8000); } if (res.extra[n]) alvos.push(res.extra[n]); }
 for (const l of alvos) {
   if (res.detalhes[l.numero] || !l.detalhe) continue;
   const d = await tentar('detalhe ' + l.numero, () => detalhe(l));

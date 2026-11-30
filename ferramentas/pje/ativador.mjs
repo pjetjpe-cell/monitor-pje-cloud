@@ -28,7 +28,7 @@ for (const [n, d] of Object.entries(V.detalhes)) {
   const gav = d.passivo.some((x) => /\bGAV\b|WGR/i.test(x));
   const ipojuca = /ipojuca/i.test(d.jurisdicao) || /ipojuca/i.test(d.vara);
   const v = /1ª/.test(d.vara) ? '1ª Vara' : /2ª/.test(d.vara) ? '2ª Vara' : d.vara;
-  estados.push({ advogado: dono[n] || '', vara: v, comarca: d.jurisdicao, distribuicao: d.distribuicao, autores: d.ativo.join(' e '), reu: d.passivo.join('; '), gav, ipojuca, extra: Boolean(V.extra?.[n]), ...classificar(p) });
+  estados.push({ advogado: dono[n] || '', vara: v, comarca: d.jurisdicao, distribuicao: d.distribuicao, autores: d.ativo.join(' e '), reu: d.passivo.join('; '), gav, ipojuca, extra: Boolean(V.extra?.[n] && V.extra[n].origem !== 'lista'), ...classificar(p) });
 }
 estados.sort((x, y) => x.advogado.localeCompare(y.advogado) || x.vara.localeCompare(y.vara) || x.numero.localeCompare(y.numero));
 if (a.saida) await fs.writeFile(a.saida, JSON.stringify({ gerado_em: new Date().toISOString(), regra: 'ferramentas/pje/estagio.mjs', estados }, null, 1));
