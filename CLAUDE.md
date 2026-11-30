@@ -32,6 +32,7 @@ Este projeto inclui 10 skills especializadas. Use `/nome-da-skill` para invocar:
 | `/gav-peticao` | Monta a inicial pelo PREENCHEDOR DE PETIÇÃO INTERATIVO |
 | `/gav-enviador-email` | ENVIADOR EMAIL (Organizador 3.2): distrato, decisão judicial, cobrança após ordem, pedido de contrato — rascunho por padrão, envio só com ordem expressa, comprovante só após SENT |
 | `/pje-consulta` | Consulta os processos na Consulta Pública do PJe/TJPE (sem login) por advogado e diz se estão atualizados (última movimentação) |
+| `/pje-varredura` | Varredura da Consulta Pública do PJe pela nuvem (Ipojuca x GAV) e ativador de atualização processual: liminar, custas, citação com prazo de revelia, réplica, julgamento; base e planilha no Drive |
 | `/gav-missao` | Missão completa de um cliente (WhatsApp → pasta → procuração → petição → distrato → upload → compartilhar), ou uma etapa, acionando os agentes |
 
 Agentes (`.claude/agents/`): `gav-orquestrador` (conduz e confere), `gav-coletor-whatsapp`,
