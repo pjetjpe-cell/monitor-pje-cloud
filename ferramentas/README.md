@@ -138,6 +138,18 @@ node ferramentas/whatsapp/baixar.mjs --contato "Janice Brutti" --destino "/.../N
 
 Roda na máquina do usuário, ligando-se ao Chrome já logado. Somente leitura.
 
+### Estudos (skill `estudos-pdf`) — `ferramentas/estudos/`
+
+```bash
+python3 -I estudos/azul.py mapa  QUESTOES.pdf --folha badges.png      # quais estão circuladas em azul + folha p/ conferir
+python3 -I estudos/azul.py monta QUESTOES.pdf "X - circuladas em azul.pdf" --titulo "X" [--incluir 3] [--excluir 7]
+python3 estudos/oral_tema.py spec.json saida.pdf                     # orais de um assunto num PDF
+python3 estudos/repoe_destaques.py spec.json destacado.pdf [--gravar] # destaques do recorte -> original
+python3 estudos/transporte.py empacota|desempacota ...                # PC <-> contêiner sem passar pelo contexto
+python estudos/drive_pasta.py <ID_DO_DRIVE>                           # (PC) caminho local de uma pasta do Drive
+python estudos/memberkit_baixar.py URL_DO_CURSO DESTINO              # (PC) baixa os PDFs de um curso Memberkit
+```
+
 ## As travas
 
 O núcleo (`gav/nucleo.py`) implementa duas garantias:

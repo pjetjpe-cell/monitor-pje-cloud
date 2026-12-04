@@ -36,6 +36,19 @@ fazem o trabalho mecânico de forma determinística e **conferem o resultado**
 antes de aprovar. Duas travas estruturais: etapa não roda fora de ordem e campo
 não entra no dossiê sem fonte.
 
+### Estudos para concurso e memória
+
+| Skill | Descrição |
+|-------|-----------|
+| `/estudos-pdf` | Separa as questões circuladas em azul e põe em "SÓ Reduzidas", extrai orais por assunto, repõe destaques no original, baixa cursos do Memberkit |
+| `/apagador-chat` | Salva a memória da conversa na nuvem (repositório + Drive) para o usuário limpar o chat sem perder nada |
+
+**Memória que sobrevive ao chat:** antes de pedido sobre PDFs de estudo, leia
+`.claude/skills/estudos-pdf/references/memoria.md` (pastas, contas, PC, o que já
+foi feito, preferências). Cópia na nuvem: arquivo "MEMORIA CLAUDE - Estudos.md"
+no Drive da conta pjetjpe — vale a versão mais recente. O usuário **não gosta de
+perguntas**: decida pelo que está na memória e informe o critério.
+
 ## Stack Técnica
 
 - **Runtime:** Node.js / TypeScript
