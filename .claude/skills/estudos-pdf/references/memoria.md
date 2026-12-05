@@ -2,7 +2,7 @@
 
 Este arquivo é a memória que sobrevive ao chat. Leia-o no começo de qualquer
 pedido sobre PDFs de estudo. O `/apagador-chat` o atualiza (aqui no repositório e
-na cópia do Drive "MEMORIA CLAUDE - Estudos.md", conta pjetjpe) antes de o
+na cópia do Drive, Google Doc "MEMORIA CLAUDE - Estudos", conta pjetjpe) antes de o
 usuário limpar a conversa.
 
 ## Como o usuário quer ser atendido

@@ -8,8 +8,8 @@ description: PDFs de estudo para concurso de Delegado (PCMA/PCPI) — separa as 
 **Primeiro passo, sempre:** leia `references/memoria.md`. Lá estão as pastas de
 destino, as contas do Drive, o PC, o que já foi feito e como o usuário quer ser
 atendido. Se o repositório não tiver a memória mais nova, procure no Drive
-(conta pjetjpe) o arquivo **"MEMORIA CLAUDE - Estudos.md"** com
-`mcp__Google_Drive__search_files` (`title = 'MEMORIA CLAUDE - Estudos.md'`) e leia
+(conta pjetjpe) o Google Doc **"MEMORIA CLAUDE - Estudos"** com
+`mcp__Google_Drive__search_files` (`title contains 'MEMORIA CLAUDE' and trashed = false`) e leia
 com `read_file_content`. Vale a versão com data mais recente.
 
 **Não pergunte o que dá para decidir.** O usuário se irrita com perguntas.

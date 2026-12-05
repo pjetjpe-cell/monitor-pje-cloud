@@ -45,7 +45,7 @@ não entra no dossiê sem fonte.
 
 **Memória que sobrevive ao chat:** antes de pedido sobre PDFs de estudo, leia
 `.claude/skills/estudos-pdf/references/memoria.md` (pastas, contas, PC, o que já
-foi feito, preferências). Cópia na nuvem: arquivo "MEMORIA CLAUDE - Estudos.md"
+foi feito, preferências). Cópia na nuvem: Google Doc "MEMORIA CLAUDE - Estudos"
 no Drive da conta pjetjpe — vale a versão mais recente. O usuário **não gosta de
 perguntas**: decida pelo que está na memória e informe o critério.
 

@@ -11,7 +11,7 @@ disso, gravando a memória em dois lugares na nuvem:
 
 1. **GitHub** — `.claude/skills/<skill>/references/memoria.md` no repositório,
    commit e push no branch da sessão.
-2. **Google Drive (conta pjetjpe)** — arquivo **"MEMORIA CLAUDE - Estudos.md"**
+2. **Google Drive (conta pjetjpe)** — Google Doc **"MEMORIA CLAUDE - Estudos"**
    na raiz do Meu Drive. Qualquer chat novo com o conector do Drive acha esse
    arquivo, mesmo que o branch ainda não tenha ido para a `main`.
 
@@ -27,7 +27,7 @@ disso, gravando a memória em dois lugares na nuvem:
    Mantenha o arquivo enxuto: só o que um chat novo precisaria para continuar.
    Se a conversa foi de outro assunto (ex.: esteira GAV), grave na memória da
    skill correspondente (`.claude/skills/<skill>/references/memoria.md`, crie se
-   não existir) e use no Drive o nome "MEMORIA CLAUDE - <Assunto>.md".
+   não existir) e use no Drive o nome "MEMORIA CLAUDE - <Assunto>".
 
 2. **GitHub:**
    ```bash
@@ -35,12 +35,13 @@ disso, gravando a memória em dois lugares na nuvem:
    ```
 
 3. **Drive:** procure o arquivo:
-   `mcp__Google_Drive__search_files` com `title = 'MEMORIA CLAUDE - Estudos.md' and trashed = false`.
+   `mcp__Google_Drive__search_files` com `title contains 'MEMORIA CLAUDE' and trashed = false`.
    O conector não regrava conteúdo de arquivo existente (`update_file` só mexe
    em nome/pasta), então a troca é: **criar o novo e mandar o antigo para a lixeira.**
-   - `mcp__Google_Drive__create_file` com `title: "MEMORIA CLAUDE - Estudos.md"`,
-     `textContent` = o memoria.md inteiro, `contentMimeType: text/markdown`,
-     `disableConversionToGoogleType: true`.
+   - `mcp__Google_Drive__create_file` com `title: "MEMORIA CLAUDE - Estudos"`,
+     `contentMimeType: text/markdown`, `base64Content: "sha256:<hex>:<caminho absoluto do memoria.md>"`
+     e **sem** `disableConversionToGoogleType`: vira Google Doc. Tem que ser Doc,
+     porque o `read_file_content` devolve vazio para .md cru (testado).
    - Confira lendo de volta (`read_file_content`) que a última linha do registro está lá.
    - Só então `mcp__Google_Drive__trash_file` no(s) antigo(s) achado(s) na busca.
 
