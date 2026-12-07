@@ -33,11 +33,12 @@ Este projeto inclui 10 skills especializadas. Use `/nome-da-skill` para invocar:
 | `/gav-enviador-email` | ENVIADOR EMAIL (Organizador 3.2): distrato, decisão judicial, cobrança após ordem, pedido de contrato — rascunho por padrão, envio só com ordem expressa, comprovante só após SENT |
 | `/pje-consulta` | Consulta os processos na Consulta Pública do PJe/TJPE (sem login) por advogado e diz se estão atualizados (última movimentação) |
 | `/pje-varredura` | Varredura da Consulta Pública do PJe pela nuvem (Ipojuca x GAV) e ativador de atualização processual: liminar, custas, citação com prazo de revelia, réplica, julgamento; base e planilha no Drive |
+| `/gav-liminar` | Liminar de suspensão de parcelas: baixa a decisão, confere, gera o Termo de Taxa Operacional (2/3 ou 0,5 SM) e rascunha o e-mail LIMINAR ao cliente com termo + decisão + frase padrão |
 | `/gav-missao` | Missão completa de um cliente (WhatsApp → pasta → procuração → petição → distrato → upload → compartilhar), ou uma etapa, acionando os agentes |
 
 Agentes (`.claude/agents/`): `gav-orquestrador` (conduz e confere), `gav-coletor-whatsapp`,
 `gav-preparador-documentos`, `gav-procuracao`, `gav-peticionador`, `gav-notificador-distrato`,
-`gav-drive-publicador`. Passo a passo oficial: `.claude/skills/gav-esteira/references/fluxo-video.md`.
+`gav-drive-publicador`, `gav-liminar-taxa` (liminar → taxa → e-mail ao cliente). Passo a passo oficial: `.claude/skills/gav-esteira/references/fluxo-video.md`.
 Executor alternativo no PC do escritório: **Antigravity** (`.agent/rules` e
 `.agent/workflows/gav-*.md`; guia em `.claude/skills/gav-esteira/references/antigravity.md`).
 
@@ -65,6 +66,7 @@ npx playwright test # Testes E2E
 npm run lint       # Linter
 
 cd ferramentas && python3 testes/test_esteira.py   # Testes da esteira GAV
+python3 ferramentas/testes/test_taxa.py            # Testes da taxa operacional (liminar)
 ```
 
 ## Contexto PJe

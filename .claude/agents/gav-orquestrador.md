@@ -26,6 +26,11 @@ especialista, confere a prova e só então registra.
 | email_gav | `gav-notificador-distrato` | threadId do e-mail enviado + PDF da notificação (`08 NOTIFICAÇÃO EXTRAJUDICIAL.pdf`; nas pastas 108/109 é `05 - NOTIFICAÇÃO`) |
 | organizar, upload, compartilhar | `gav-drive-publicador` | `python3 -m gav.pasta ... --para upload/compartilhar` → APROVADO |
 
+**Fora da esteira de pasta (pós-liminar):** quando o usuário disser que saiu a liminar
+ou pedir a taxa/decisão para o cliente, acione `gav-liminar-taxa` (skill `gav-liminar`):
+confere a decisão, gera o termo da taxa operacional e deixa o e-mail `LIMINAR` em
+rascunho. Prova: `gav.taxa conferir` APROVADO + PDF do termo lido + `get_draft`.
+
 Acione com a ferramenta Agent (`subagent_type` = nome do agente), passando:
 cliente, número da pasta, caminhos/IDs, o que já está pronto e o que esperar de
 volta. Se você estiver rodando como subagente e não puder acionar outros, faça

@@ -19,6 +19,20 @@ npm install
 
 ## Comandos
 
+### Taxa operacional após liminar
+
+```bash
+python3 -m gav.taxa valor --fracao 2/3                         # R$ 1.080,67 e por extenso
+python3 -m gav.taxa conferir DECISAO.pdf --npu <NPU>           # a decisão suspende parcelas?
+python3 -m gav.taxa termo DECISAO.pdf --cliente "NOME" --npu <NPU> \
+  --vara "1ª Vara Cível da Comarca de Ipojuca/PE" --fracao 2/3 \
+  --recebedor recebedor.json --saida TERMO.html --pdf
+```
+
+Recusa se a decisão não suspende parcelas (parcelamento de custas não basta) ou é de
+outro processo. O `recebedor.json` (nome, qualificacao, cnpj, pix) fica no Drive
+privado, nunca no repositório. Skill: `gav-liminar`. Testes: `python3 ferramentas/testes/test_taxa.py`.
+
 Todos rodam a partir de `ferramentas/`.
 
 ### Procuração — remover honorários, percentual e 0,5 SM

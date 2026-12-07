@@ -11,6 +11,10 @@ agentes, histórico, 18 testes e a skill original do Organizador 3.2).
 Conflitos com a esteira antiga e o que prevaleceu: `references/conflitos.md`.
 Testes e o que cada um exige das nossas ferramentas: `references/testes.md`.
 
+**Mensagem ao CLIENTE após liminar** (frase de tranquilização + termo da taxa
+operacional + decisão) é a skill `gav-liminar`; esta aqui cuida das mensagens às
+empresas (GAV, Pitangui/WGR).
+
 Esta skill **substitui** `gav-esteira/references/email-gav.md` (Modelo B) para
 comunicação com empresas. O resto da esteira segue valendo onde não conflitar.
 
