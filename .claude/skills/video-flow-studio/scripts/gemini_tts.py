@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Narração com as vozes do Google AI Studio (Gemini TTS).
+
+O estilo é instrução em linguagem natural, então dá para pedir sotaque, ritmo e emoção
+(ex.: "Fale como um advogado pernambucano, de Recife, tom firme e acolhedor").
+
+  # 6 amostras da mesma frase para escolher a voz (como no vídeo de referência)
+  python3 gemini_tts.py amostras --texto "Você ainda paga cota de resort que não usa?" --saida amostras/
+  # uma fala
+  python3 gemini_tts.py falar --texto "..." --voz Charon --estilo "sotaque pernambucano" --saida fala.wav
+  # roteiro inteiro: lê cenas[].locucao (ou fala) de um projeto do Estúdio e grava voz/NN.wav
+  python3 gemini_tts.py roteiro projeto.json --voz Charon --estilo "..." --pasta voz/
+"""
+import argparse, base64, json, os, sys, time, wave
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _gemini import escolher, gerar, partes
+
+# Vozes pré-definidas do Gemini TTS (conferir a lista atual no AI Studio > Generate speech)
+VOZES = ['Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir', 'Leda', 'Orus', 'Aoede', 'Callirrhoe', 'Autonoe',
+         'Enceladus', 'Iapetus', 'Umbriel', 'Algieba', 'Despina', 'Erinome', 'Algenib', 'Rasalgethi',
+         'Laomedeia', 'Achernar', 'Alnilam', 'Schedar', 'Gacrux', 'Pulcherrima', 'Achird',
+         'Zubenelgenubi', 'Vindemiatrix', 'Sadachbia', 'Sadaltager', 'Sulafat']
+AMOSTRA = ['Charon', 'Orus', 'Fenrir', 'Kore', 'Aoede', 'Leda']  # 3 masculinas, 3 femininas
+ESTILO_PADRAO = ('Leia em português do Brasil, com sotaque pernambucano de Recife, natural e humano, '
+                 'tom confiante e próximo, como um advogado explicando algo importante a um cliente')
+
+
+def falar(texto, voz, estilo, saida, modelo=None):
+    modelo = modelo or escolher('tts', preferir=('flash',))
+    corpo = {'contents': [{'parts': [{'text': f'{estilo}:\n{texto}' if estilo else texto}]}],
+             'generationConfig': {'responseModalities': ['AUDIO'],
+                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': voz}}}}}
+    for tentativa in range(4):
+        dado = next((p['inlineData'] for p in partes(gerar(modelo, corpo)) if 'inlineData' in p), None)
+        if dado: break
+        time.sleep(2 * (tentativa + 1))
+    else:
+        sys.exit('O modelo não devolveu áudio.')
+    pcm = base64.b64decode(dado['data'])
+    taxa = int(next((x.split('=')[1] for x in dado.get('mimeType', '').split(';') if 'rate=' in x), 24000))
+    os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)
+    with wave.open(saida, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(taxa); w.writeframes(pcm)
+    print(f'{saida}  ({len(pcm) / 2 / taxa:.1f} s, voz {voz}, {modelo})')
+    return saida
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest='cmd', required=True)
+    a = sub.add_parser('amostras'); a.add_argument('--texto', required=True); a.add_argument('--saida', default='amostras')
+    a.add_argument('--estilo', default=ESTILO_PADRAO); a.add_argument('--vozes', default=','.join(AMOSTRA))
+    f = sub.add_parser('falar'); f.add_argument('--texto', required=True); f.add_argument('--voz', default='Charon')
+    f.add_argument('--estilo', default=ESTILO_PADRAO); f.add_argument('--saida', required=True)
+    r = sub.add_parser('roteiro'); r.add_argument('projeto'); r.add_argument('--voz', default='Charon')
+    r.add_argument('--estilo', default=ESTILO_PADRAO); r.add_argument('--pasta', default='voz')
+    sub.add_parser('vozes')
+    x = ap.parse_args()
+    if x.cmd == 'vozes':
+        print('\n'.join(VOZES)); return
+    modelo = escolher('tts', preferir=('flash',))
+    if x.cmd == 'amostras':
+        for v in x.vozes.split(','):
+            falar(x.texto, v.strip(), x.estilo, os.path.join(x.saida, f'{v.strip()}.wav'), modelo)
+    elif x.cmd == 'falar':
+        falar(x.texto, x.voz, x.estilo, x.saida, modelo)
+    else:
+        p = json.load(open(x.projeto))
+        for i, c in enumerate(p['cenas']):
+            t = c.get('locucao') or c.get('fala')
+            if t: falar(t, x.voz, x.estilo, os.path.join(x.pasta, f'{i:02d}.wav'), modelo)
+
+
+if __name__ == '__main__':
+    main()
