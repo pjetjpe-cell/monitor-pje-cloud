@@ -57,6 +57,7 @@ Arquivos de RESPOSTAS usados nas orais (dentro de "ORAL PCPI - POR MATÉRIA"):
 | 2026-11 | Repor no original os destaques do PDF de Indulto | 308 destaques no Penal (p. 218–222, 262–265), 47 no Processo Penal (p. 112–114); backups feitos |
 | 2026-12-04 | CPP (questões circuladas) PC-MA 2026 — só azuis | `Processo Penal (CPP) - circuladas em azul.pdf` em SÓ Reduzidas: 15 de 45 (Q43, Q44, Q46, Q59, Q32, Q38, Q62, Q86, Q88, Q102, Q47, Q50, Q55, Q34, PC-MA Q73), 30 p., 1,7 MB |
 | 2026-12-05 | Aulas em vídeo do G7: saída temporária, prisão domiciliar, TCO, ação popular, ação civil | 10 blocos copiados para pasta temporária no Drive pjetjpe (mapa na seção "Curso G7"); pasta mandada para a lixeira em 2026-12-10 |
+| 2026-12-10 | G7: penas dos crimes ambientais para PF e PJ | Blocos 2, 3 e 4 + roteiro e slides copiados para pasta temporária (exclusão agendada 2026-12-11) |
 
 Specs das orais (questões "META.QUESTÃO"):
 - Sistemas global e regional — DH 5.9, 5.10, 6.9, 7.10, 8.9, 8.10, 9.10, 10.9, 10.10, 12.10, 19.9, 19.10, 20.9, 20.10, 24.9, 26.10, 29.9
@@ -84,12 +85,15 @@ ROTEIRO DE AULA** (fullText search) e o bloco pelos marcadores "Bloco N" dentro 
 | Ação penal popular | Intensivo I – DPP Renato Brasileiro, Aula 10, Bloco 2 |
 | Ação civil ex delicto | Intensivo I – DPP Renato Brasileiro, Aula 10, Bloco 5 |
 | Ação civil pública | Processo Coletivo (Vitorelli), Aulas 1–6 (competência/legitimados: Aula 3) |
+| Crimes ambientais – penas PF e PJ | LPE – Crimes Ambientais (Silvio Maciel, aula única, pasta `10oNQSBgG5BDI1uPjYlU3gjhnnFE9dZkB`): PF Bloco 3, PJ Bloco 4, responsabilidade da PJ Bloco 2 |
 
 Pedido de "baixar aulas": copiar os blocos (copy_file, servidor a servidor) para
 uma pasta temporária no Drive pjetjpe e agendar a lixeira com send_later.
 
 ## Em aberto
 
+- Pasta temporária "G7 - CRIMES AMBIENTAIS PENAS PF e PJ (temporária, apagar em 11-12)"
+  (`1hFmXleMjnILQHuRQ60O0ogWO5ikcAOBy`): lixeira agendada para 2026-12-11 09:46 UTC.
 - Oferecido e não respondido: aplicar os destaques do Indulto também nos arquivos
   "Bloco a bloco" (Penal Bloco 08 e 09, Processo Penal Bloco 04).
 - Pedido abandonado: "um geral apenas de tributário" (não foi retomado).
