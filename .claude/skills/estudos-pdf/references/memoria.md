@@ -56,7 +56,7 @@ Arquivos de RESPOSTAS usados nas orais (dentro de "ORAL PCPI - POR MATÉRIA"):
 | 2026-11 | Orais por assunto | 4 PDFs: Sistema global/regional DH (17 q), OIT (6), Convenção de Palermo (DP 41.1 + DH 36.10), Indulto (DP 36.1, 42.1 + PP 19.4) |
 | 2026-11 | Repor no original os destaques do PDF de Indulto | 308 destaques no Penal (p. 218–222, 262–265), 47 no Processo Penal (p. 112–114); backups feitos |
 | 2026-12-04 | CPP (questões circuladas) PC-MA 2026 — só azuis | `Processo Penal (CPP) - circuladas em azul.pdf` em SÓ Reduzidas: 15 de 45 (Q43, Q44, Q46, Q59, Q32, Q38, Q62, Q86, Q88, Q102, Q47, Q50, Q55, Q34, PC-MA Q73), 30 p., 1,7 MB |
-| 2026-12-05 | Aulas em vídeo do G7: saída temporária, prisão domiciliar, TCO, ação popular, ação civil | 10 blocos copiados para pasta temporária no Drive pjetjpe (mapa na seção "Curso G7") |
+| 2026-12-05 | Aulas em vídeo do G7: saída temporária, prisão domiciliar, TCO, ação popular, ação civil | 10 blocos copiados para pasta temporária no Drive pjetjpe (mapa na seção "Curso G7"); pasta mandada para a lixeira em 2026-12-10 |
 
 Specs das orais (questões "META.QUESTÃO"):
 - Sistemas global e regional — DH 5.9, 5.10, 6.9, 7.10, 8.9, 8.10, 9.10, 10.9, 10.10, 12.10, 19.9, 19.10, 20.9, 20.10, 24.9, 26.10, 29.9
@@ -89,9 +89,6 @@ Pedido de "baixar aulas": copiar os blocos (copy_file, servidor a servidor) para
 uma pasta temporária no Drive pjetjpe e agendar a lixeira com send_later.
 
 ## Em aberto
-
-- Pasta temporária "G7 - AULAS POR TEMA (temporária, apagar em 06-12)"
-  (`1sZkic6ocfM1uKoJ4rHJYmGppvt5a2rHr`, 10 vídeos, ~3,4 GB): lixeira agendada para 2026-12-06.
 
 - Oferecido e não respondido: aplicar os destaques do Indulto também nos arquivos
   "Bloco a bloco" (Penal Bloco 08 e 09, Processo Penal Bloco 04).
