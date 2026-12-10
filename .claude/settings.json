@@ -11,7 +11,18 @@
       "Bash(ls:*)",
       "Bash(find:*)",
       "Bash(cat:*)",
-      "Bash(chmod:*)"
+      "Bash(chmod:*)",
+      "Bash(python3:*)",
+      "Bash(sha256sum:*)",
+      "Bash(cp:*)",
+      "Bash(mkdir:*)",
+      "Bash(grep:*)",
+      "Bash(sed:*)",
+      "Bash(head:*)",
+      "Bash(wc:*)",
+      "mcp__Google_Drive",
+      "mcp__Remote_Desktop_Commander",
+      "mcp__claude-code-remote__send_later"
     ]
   },
   "hooks": {
