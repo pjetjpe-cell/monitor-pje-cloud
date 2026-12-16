@@ -32,6 +32,30 @@ por molde próprio quando o peticionador estiver disponível.
   gratuidade (nem como pedido principal com parcelamento subsidiário).
 - Conferência do PDF continua obrigatória (lista abaixo).
 
+## Qualificação sem documento: omitir na peça, avisar no chat (ordem de 16/12/2026)
+
+Nacionalidade, estado civil, profissão, RG (e data de nascimento) de **qualquer
+autor** só entram na petição se estiverem escritos em documento da pasta
+(contrato, termo de quitação, RG, procuração). Faltou: **não declare nada** —
+nem marcador `[...]`, nem "brasileiro(a)" presumido, nem "não informado". O
+trecho some da qualificação (com a vírgula) e você **diz no chat**, por autor,
+o que ficou de fora, para o escritório completar se quiser. Nome, CPF e
+endereço continuam obrigatórios: sem eles, pare e pergunte.
+Os geradores fazem isso sozinhos (`quitada.mjs` imprime `OMITIDO DA
+QUALIFICAÇÃO`); confira no PDF que não sobrou `[`, `, ,` nem "nº ,".
+
+## Cota quitada — `ferramentas/peticionador/quitada.mjs`
+
+Aba **Inicial Cota Quitada** do v5.1: resolução por culpa da incorporadora,
+100% de restituição, danos morais, parcelamento das custas (bloco A).
+`node ferramentas/peticionador/quitada.mjs <peticionador.html> <caso.json> "<saida.pdf>"`
+(formato do `caso.json` no cabeçalho; o arquivo fica fora do repositório).
+Blocos B, C, D, F e Modo Rilson só com a prova na pasta. Valor da causa:
+total pago + danos morais (CPC 292, II, V e VI), salvo ordem diferente.
+O mapeamento por contexto do modelo erra ("contrato nº <data>", "Cota <venda>",
+"<data> parcelas pagas"): leia o texto (`TEXTO=` ou o `.txt` ao lado do PDF) e
+corrija por `trocas` antes de entregar.
+
 ## Caminho anterior — Peticionador GAV v4 (vídeo 6, 30/10/2026)
 
 claude.ai → projeto **PROCESSOS MULTIPROPRIEDADE** → conversa **"2 PREENCHEDOR

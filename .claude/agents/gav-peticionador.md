@@ -78,3 +78,5 @@ Ação no computador do usuário só com autorização dele. "(não testado)" = 
   o que falta. Se a prova chegar (`gav-whatsapp`), gere a peça de novo.
 - Conferir: `grep -iE "bloco 6|pet care|dog care|100%"` no PDF não acha nada. Se a tese
   entrar, cada arquivo citado deve existir na pasta com esse nome exato.
+
+**Qualificação sem documento (16/12/2026):** nacionalidade, estado civil, profissão e RG que não constem de documento NÃO vão à peça (nem marcador, nem presunção); diga no chat o que foi omitido, por autor. Cota quitada: `ferramentas/peticionador/quitada.mjs` (ver skill `gav-peticao`).
