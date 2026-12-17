@@ -59,7 +59,7 @@ DEZENAS = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta",
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 
 OBRIGATORIOS = ["arquivo", "nome", "cidade", "pct", "taxa", "entrada"]
-TAXAS = {"meioSM", "umSM", "valorFixo", "sem"}
+TAXAS = {"meioSM", "doisTercosSM", "umSM", "valorFixo", "sem"}
 ENTRADAS = {"sem", "umSM"}
 
 
@@ -147,6 +147,8 @@ def texto_taxa(c: dict) -> str:
         return ""
     if t == "meioSM":
         valor = "<b>meio salário mínimo (0,5 SM)</b>"
+    elif t == "doisTercosSM":
+        valor = "<b>dois terços do salário mínimo (2/3 SM)</b>"
     elif t == "umSM":
         valor = "<b>um salário mínimo (1 SM)</b>"
     else:
@@ -530,6 +532,8 @@ def montar_aprimorado(c: dict, hoje: dt.date) -> str:
     equipe = "".join(f"<li><b>{e(n)}</b> <small>{e(q)}</small></li>" for n, q in EQUIPE)
     if c["taxa"] == "meioSM":
         fixa, fixa_txt = "0,5 SALÁRIO MÍNIMO", "devido uma única vez após decisão judicial de suspensão das parcelas"
+    elif c["taxa"] == "doisTercosSM":
+        fixa, fixa_txt = "2/3 DO SALÁRIO MÍNIMO", "devido uma única vez após decisão judicial de suspensão das parcelas"
     elif c["taxa"] == "umSM":
         fixa, fixa_txt = "1 SALÁRIO MÍNIMO", "devido uma única vez após decisão judicial de suspensão das parcelas"
     elif c["taxa"] == "valorFixo":
@@ -694,12 +698,15 @@ def revisar(caminho: Path, c: dict | None = None) -> list[str]:
         if n_canvas != (2 if c.get("nome2") else 1):
             erros.append(f"quadros de assinatura: {n_canvas}")
         alvo_taxa = {"meioSM": ["meio salário mínimo", "0,5 SALÁRIO MÍNIMO"],
+                     "doisTercosSM": ["dois terços do salário mínimo (2/3 SM)", "2/3 DO SALÁRIO MÍNIMO"],
                      "umSM": ["um salário mínimo (1 SM)", "1 SALÁRIO MÍNIMO"],
                      "valorFixo": [f"R$ {c.get('valorTaxa')}"], "sem": []}[c["taxa"]]
         if alvo_taxa and not any(a in texto for a in alvo_taxa):
             erros.append(f"condição da taxa ({c['taxa']}) não aparece")
         if c["taxa"] == "meioSM" and "um salário mínimo (1 SM) é devido" in texto:
             erros.append("taxa meioSM mas texto fala em 1 SM")
+        if c["taxa"] == "doisTercosSM" and ("meio salário mínimo" in texto or "um salário mínimo (1 SM) é devido" in texto):
+            erros.append("taxa doisTercosSM mas texto fala em outra fração")
         if c["taxa"] == "umSM" and "meio salário mínimo" in texto:
             erros.append("taxa umSM mas texto fala em meio SM")
         ent_ok = ("dispensada" in texto.lower()) if c["entrada"] == "sem" else ("por cota" in texto)
