@@ -462,6 +462,11 @@ def bloco_assinatura(n: int, rotulo: str, quem: str) -> str:
 
 def montar_padrao(c: dict, hoje: dt.date) -> str:
     f = flex(c)
+    # casal: 'genero'/'genero2' = 'f' ou 'm'; padrão histórico: 1º masculino, 2ª feminina
+    g1 = c.get("genero", "m") if f["casal"] else c.get("genero")
+    g2 = c.get("genero2", "f")
+    o1 = "1ª" if g1 == "f" else "1º"
+    o2 = "2ª" if g2 == "f" else "2º"
     pct = int(c["pct"])
     outorgante = (
         f'<div class="campo"><small>NOME COMPLETO</small><div>{e(c["nome"])}</div>'
@@ -469,9 +474,9 @@ def montar_padrao(c: dict, hoje: dt.date) -> str:
     if f["casal"]:
         outorgante = (
             '<div class="par">'
-            f'<div class="campo"><small>1º OUTORGANTE</small><div>{e(c["nome"])}</div>'
+            f'<div class="campo"><small>{o1} OUTORGANTE</small><div>{e(c["nome"])}</div>'
             f'<small>CPF</small><div>{e(c["cpf"])}</div></div>'
-            f'<div class="campo"><small>2ª OUTORGANTE</small><div>{e(c["nome2"])}</div>'
+            f'<div class="campo"><small>{o2} OUTORGANTE</small><div>{e(c["nome2"])}</div>'
             f'<small>CPF</small><div>{e(c["cpf2"])}</div></div></div>')
     hipo = ""
     if c.get("hipo"):
@@ -483,11 +488,11 @@ def montar_padrao(c: dict, hoje: dt.date) -> str:
     decl = "".join(f"<li><em>{ROMANOS[i]}</em><span>{t}</span></li>"
                    for i, t in enumerate(declaracoes_padrao(c)))
     pod = "".join(f"<h4>{e(t)}</h4><p>{e(x)}</p>" for t, x in poderes_padrao(c))
-    assin = bloco_assinatura(1, "ASSINATURA DO 1º OUTORGANTE" if f["casal"] else "ASSINATURA DO OUTORGANTE"
+    assin = bloco_assinatura(1, (f"ASSINATURA {'DA' if g1 == 'f' else 'DO'} {o1} OUTORGANTE") if f["casal"] else "ASSINATURA DO OUTORGANTE"
                              if c.get("genero") != "f" else "ASSINATURA DA OUTORGANTE",
                              f'{e(c["nome"])} — CPF: {e(c["cpf"])}')
     if f["casal"]:
-        assin += bloco_assinatura(2, "ASSINATURA DA 2ª OUTORGANTE", f'{e(c["nome2"])} — CPF: {e(c["cpf2"])}')
+        assin += bloco_assinatura(2, f"ASSINATURA {'DA' if g2 == 'f' else 'DO'} {o2} OUTORGANTE", f'{e(c["nome2"])} — CPF: {e(c["cpf2"])}')
     return f"""
 <div class="cab"><div class="marca"><small>D I</small><b>PALLACIO</b></div><div class="estrela">&#10022;</div>
 <div class="dir">Amigos, Família<br>Advogados e Associados</div></div>
