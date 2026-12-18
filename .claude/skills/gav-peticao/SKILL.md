@@ -32,6 +32,13 @@ por molde próprio quando o peticionador estiver disponível.
   gratuidade (nem como pedido principal com parcelamento subsidiário).
 - Conferência do PDF continua obrigatória (lista abaixo).
 
+## Juizado ou Vara Cível — conferir a alçada antes de escolher o rito
+
+No JEC o valor da causa é o **preço** dos contratos atacados (+ dano moral), não o
+pago; acima de 40 SM (R$ 64.840,00 em 2026) o juízo extingue de ofício. Cota
+quitada ou quase quitada, uma só, sem dano moral, é o caso que cabe. Tabela dos
+casos, fórmula e tese da "parte controvertida" em `references/juizado-alcada.md`.
+
 ## Qualificação sem documento: omitir na peça, avisar no chat (ordem de 16/12/2026)
 
 Nacionalidade, estado civil, profissão, RG (e data de nascimento) de **qualquer
