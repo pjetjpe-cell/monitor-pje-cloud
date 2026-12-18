@@ -15,6 +15,7 @@
  *   campos   {id: texto} — autorNome, autorNacionalidade, autorEstadoCivil,
  *            autorProfissao, autorCPF, autorEndereco, autorCEP, autor2*, comarcaPeca, f_vcontrato
  *   checks   {id: true/false} — cBloco6, cCasos, cGrupoEcoIni...
+ *   titular  {nome, cpf} — opcional; cota com cotitular cujo CPF o extrator trocou
  */
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -36,6 +37,12 @@ const log = await p.evaluate(async (c) => {
   const chk = (id, v) => { const e = $(id); e.checked = v; e.dispatchEvent(new Event('change', { bubbles: true })); };
   switchTab('inicial');
   if ($('cModoIA')?.checked) chk('cModoIA', false);
+  // Cota com cotitular: o extrator às vezes lê o CPF do cotitular num dos extratos e descarta a
+  // cota como "de outro titular". c.titular = {nome, cpf} fixa o CPF pelo nome do cliente do extrato.
+  if (c.titular) {
+    const orig = window.parseExtratos, cpf = c.titular.cpf.replace(/\D/g, '');
+    window.parseExtratos = (raw) => orig(raw).map(x => x.cliente === c.titular.nome ? { ...x, cpf } : x);
+  }
   set('extratoInput', c.extrato); applyExtratos();
   const logEx = ($('extratorLog') || {}).textContent || '';
   set('tipo', c.tipo); set('nParcIni', String(c.nparc)); set('adv', String(c.adv)); set('dataPet', c.data);
