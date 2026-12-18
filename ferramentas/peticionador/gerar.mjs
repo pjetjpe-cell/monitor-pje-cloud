@@ -47,6 +47,25 @@ const log = await p.evaluate(async (c) => {
   return logEx;
 }, c);
 console.log('EXTRATOR:', log.slice(0, 600));
+// Qualificação sem documento (ordem de 16/12/2026): campo de nacionalidade, estado civil ou
+// profissão passado vazio em c.campos sai da peça junto com a vírgula que o segue — nada de
+// "solteiro(a)/autônomo(a)" de modelo nem ", , ," — e o que foi omitido é avisado no console.
+const omitidos = await p.evaluate((c) => {
+  const ids = ['autorNacionalidade', 'autorEstadoCivil', 'autorProfissao',
+               'autor2Nacionalidade', 'autor2EstadoCivil', 'autor2Profissao'];
+  const fora = [];
+  for (const id of ids) {
+    if (!(c.campos && id in c.campos) || String(c.campos[id]).trim()) continue;
+    const e = document.getElementById(id); if (!e) continue;
+    const prox = e.nextSibling;
+    if (prox && prox.nodeType === 3) prox.nodeValue = prox.nodeValue.replace(/^,\s*/, '');
+    const ant = e.previousSibling;
+    if (ant && ant.nodeType === 3 && !(prox && prox.nodeType === 3)) ant.nodeValue = ant.nodeValue.replace(/,\s*$/, ' ');
+    e.remove(); fora.push(id);
+  }
+  return fora;
+}, c);
+if (omitidos.length) console.log('OMITIDO DA QUALIFICAÇÃO (sem documento):', omitidos.join(', '));
 // Concordância da qualificação (o trecho é fixo no modelo): advogada e/ou dois autores.
 await p.evaluate((c) => {
   const par = document.getElementById('autorNome').closest('p');
