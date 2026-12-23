@@ -1,0 +1,105 @@
+{
+  "id": "distrato-multipropriedade-explicativo",
+  "nome": "Distrato de multipropriedade · explicativo",
+  "tipo": "juridico",
+  "formato": "9:16",
+  "alvo": 62,
+  "objetivo": "Explicar, em linguagem simples, o que é o distrato de multipropriedade, quais normas orientam a devolução de valores e o que reunir para uma primeira análise, sem prometer resultado.",
+  "publico": "Compradores de multipropriedade em resorts",
+  "fonteTexto": "Texto jurídico baseado na página /distrato do site da Di Pallacio Enterprise (app/(site)/distrato/page.tsx) e no aviso padrão do site (components/site/Disclaimer.tsx).",
+  "marca": {
+    "nome": "DI PALLACIO",
+    "primaria": "#0d2340",
+    "secundaria": "#b8863e",
+    "texto": "#f7f4ec",
+    "fonteTitulo": "Playfair Display",
+    "fonteTexto": "Work Sans",
+    "cta": "Fale com a equipe jurídica",
+    "aviso": "Conteúdo informativo. Não substitui uma consulta jurídica."
+  },
+  "cenas": [
+    {
+      "id": "d01", "papel": "gancho", "enquadramento": "pergunta", "duracao": 4,
+      "destaque": "Multipropriedade",
+      "titulo": "Comprou uma cota e se arrependeu?",
+      "fala": "Você comprou uma cota de multipropriedade e se arrependeu?",
+      "locucao": "Você comprou uma cota de multipropriedade e se arrependeu?"
+    },
+    {
+      "id": "d02", "papel": "conteudo", "enquadramento": "titulo", "duracao": 5,
+      "destaque": "Distrato",
+      "titulo": "Existe um caminho jurídico: o distrato",
+      "itens": "Desfazer o contrato e discutir a devolução dos valores pagos.",
+      "fala": "Distrato é desfazer o contrato e discutir a devolução dos valores pagos.",
+      "locucao": "Existe um caminho jurídico: o distrato. Ele serve para desfazer o contrato e discutir a devolução dos valores pagos."
+    },
+    {
+      "id": "d03", "papel": "conteudo", "enquadramento": "clausula", "duracao": 6.5,
+      "destaque": "Lei 13.786/2018",
+      "titulo": "A Lei do Distrato",
+      "itens": "Regula a resolução de contratos de incorporação imobiliária e loteamento, com hipóteses de rescisão e restituição de valores pagos.",
+      "fonte": "Lei nº 13.786/2018",
+      "fala": "A Lei do Distrato regula a resolução de contratos de incorporação imobiliária e loteamento, com hipóteses de rescisão e restituição de valores pagos.",
+      "locucao": "A Lei treze mil, setecentos e oitenta e seis, de dois mil e dezoito, a Lei do Distrato, regula a resolução de contratos de incorporação imobiliária e loteamento, com hipóteses de rescisão e restituição de valores pagos."
+    },
+    {
+      "id": "d04", "papel": "conteudo", "enquadramento": "clausula", "duracao": 7,
+      "destaque": "CDC e Súmula 543 do STJ",
+      "titulo": "O consumidor também tem proteção",
+      "itens": "O Código de Defesa do Consumidor e a Súmula 543 do STJ orientam a devolução de valores em contratos desfeitos, em especial diante de cláusulas consideradas abusivas.",
+      "fonte": "CDC · Súmula 543 do STJ",
+      "fala": "O Código de Defesa do Consumidor e a Súmula 543 do STJ orientam a devolução de valores em contratos desfeitos, em especial diante de cláusulas consideradas abusivas.",
+      "locucao": "O Código de Defesa do Consumidor e a Súmula quinhentos e quarenta e três do STJ orientam a devolução de valores em contratos desfeitos, em especial diante de cláusulas consideradas abusivas."
+    },
+    {
+      "id": "d05", "papel": "conteudo", "enquadramento": "numero", "duracao": 7,
+      "prefixo": "até", "destaque": "50%",
+      "titulo": "Multa de retenção",
+      "itens": "é o limite da multa de retenção prevista no art. 67-A, § 5º, da Lei 4.591/64.",
+      "fonte": "Lei nº 4.591/1964, art. 67-A, § 5º",
+      "fala": "Na multipropriedade, um dos pontos mais discutidos é a multa de retenção, que pode chegar a cinquenta por cento dos valores pagos.",
+      "locucao": "Na multipropriedade, um dos pontos mais discutidos é a multa de retenção, prevista no artigo sessenta e sete A, parágrafo quinto, da Lei quatro mil, quinhentos e noventa e um, de mil novecentos e sessenta e quatro. Ela pode chegar a cinquenta por cento dos valores pagos."
+    },
+    {
+      "id": "d06", "papel": "conteudo", "enquadramento": "titulo", "duracao": 5.5,
+      "destaque": "Na prática",
+      "titulo": "A jurisprudência frequentemente reduz esse percentual",
+      "itens": "quando o considera excessivo diante das circunstâncias do caso concreto.",
+      "fala": "A jurisprudência frequentemente reduz esse percentual quando o considera excessivo diante das circunstâncias do caso concreto.",
+      "locucao": "Mas a jurisprudência frequentemente reduz esse percentual, quando o considera excessivo diante das circunstâncias do caso concreto."
+    },
+    {
+      "id": "d07", "papel": "conteudo", "enquadramento": "lista", "duracao": 6,
+      "destaque": "Também analisamos",
+      "titulo": "Outros pontos do contrato",
+      "itens": "Comissão de corretagem\nTaxas como a SATI\nCorreção monetária e juros",
+      "fala": "Também analisamos a comissão de corretagem, taxas como a SATI e a correção monetária e os juros dos valores pagos.",
+      "locucao": "Também analisamos a comissão de corretagem, taxas como a Sati, e os critérios de correção monetária e juros dos valores pagos."
+    },
+    {
+      "id": "d08", "papel": "conteudo", "enquadramento": "lista", "duracao": 8,
+      "destaque": "Primeira análise",
+      "titulo": "Para começar, basta informar",
+      "itens": "A data da compra\nO total pago\nContrato e extratos podem ser enviados depois",
+      "fala": "Para uma primeira análise, basta informar a data da compra e o total pago. Contrato e extratos podem ser enviados depois.",
+      "locucao": "Para uma primeira análise, basta informar a data da compra e o total pago. Não precisa reunir tudo de uma vez: contrato e extratos podem ser enviados depois."
+    },
+    {
+      "id": "d09", "papel": "conteudo", "enquadramento": "clausula", "duracao": 6,
+      "destaque": "Importante",
+      "titulo": "Cada caso é um caso",
+      "itens": "O resultado depende do contrato, das provas e das circunstâncias concretas. Não há garantia de resultado, de valor ou de prazo.",
+      "fonte": "",
+      "fala": "Cada caso depende do contrato, das provas e das circunstâncias concretas. Não há garantia de resultado, de valor ou de prazo.",
+      "locucao": "Cada caso depende do contrato, das provas e das circunstâncias concretas. Não há garantia de resultado, de valor ou de prazo."
+    },
+    {
+      "id": "d10", "papel": "cta", "enquadramento": "assinatura", "duracao": 7,
+      "destaque": "DI PALLACIO",
+      "titulo": "Quer entender o seu caso?",
+      "itens": "Fale com a equipe jurídica\nWhatsApp (81) 99623-2353",
+      "fala": "Quer entender o seu caso? Fale com a equipe jurídica da Di Pallacio Enterprise.",
+      "locucao": "Quer entender o seu caso? Fale com a equipe jurídica da Di Palácio Enterprise."
+    }
+  ]
+}

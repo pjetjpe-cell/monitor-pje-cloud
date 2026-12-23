@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cenas do vídeo</title>
+<style>
+/* Renderizador de cenas 9:16 (1080x1920). Cada quadro é calculado a partir do tempo: renderAt(t). */
+:root{--navy:#0d2340;--navy2:#08182e;--gold:#b8863e;--gold2:#d9ae66;--cream:#f7f4ec}
+*{box-sizing:border-box}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#08182e}
+#stage{position:relative;width:1080px;height:1920px;color:var(--cream);font-family:"Work Sans",sans-serif;
+  background:radial-gradient(1000px 760px at 92% 8%,rgba(184,134,62,.20),transparent 70%),radial-gradient(900px 700px at 0% 100%,rgba(30,70,119,.35),transparent 70%),linear-gradient(180deg,#0d2340 0%,#08182e 100%)}
+.prog{position:absolute;left:84px;right:84px;top:118px;display:flex;gap:8px}
+.prog i{flex:1;height:6px;border-radius:3px;background:rgba(247,244,236,.16);overflow:hidden;display:block}
+.prog b{display:block;height:100%;width:0;background:var(--gold2)}
+.marca{position:absolute;left:84px;top:168px;font-weight:700;font-size:30px;letter-spacing:.34em;color:var(--gold2)}
+.marca span{color:rgba(247,244,236,.55);font-weight:500;letter-spacing:.22em;margin-left:18px}
+.aviso{position:absolute;left:84px;right:84px;top:1500px;font-size:26px;line-height:1.4;color:rgba(247,244,236,.55);border-top:1px solid rgba(247,244,236,.16);padding-top:22px}
+#cena{position:absolute;left:84px;width:912px;top:300px;height:1160px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.rot{font-weight:700;font-size:34px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);display:flex;align-items:center;gap:22px}
+.rot::before{content:"";display:block;width:90px;height:4px;background:var(--gold2);border-radius:2px;transform-origin:left center;transform:scaleX(var(--r,1))}
+h1,h2{font-family:"Playfair Display",serif;font-weight:700;margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+.q{font-size:122px}
+.t{font-size:98px}
+.c{font-size:86px}
+.w{display:inline-block;margin-right:.26em}
+.p{font-weight:500;font-size:50px;line-height:1.42;color:rgba(247,244,236,.9);margin:0}
+.bloco{border-left:8px solid var(--gold);padding-left:38px;font-weight:500;font-size:48px;line-height:1.48;color:rgba(247,244,236,.94)}
+.chip{align-self:flex-start;border:3px solid var(--gold);border-radius:60px;padding:14px 34px;font-weight:700;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.fonte{font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,236,.55)}
+.num{display:flex;align-items:baseline;gap:26px}
+.num .pre{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:100px;color:var(--gold2)}
+.num .n{font-family:"Playfair Display",serif;font-weight:700;font-size:360px;line-height:.95;color:var(--gold2);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lista{display:flex;flex-direction:column}
+.lista div{display:flex;align-items:center;gap:34px;font-weight:500;font-size:54px;line-height:1.25;padding:30px 0;border-top:1px solid rgba(247,244,236,.18)}
+.lista div:last-child{border-bottom:1px solid rgba(247,244,236,.18)}
+.lista i{flex:none;width:22px;height:22px;background:var(--gold);transform:rotate(45deg)}
+.wm{font-family:"Playfair Display",serif;font-weight:700;font-size:112px;letter-spacing:.05em;line-height:1;white-space:nowrap}
+.sub{font-weight:700;font-size:28px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+.reg{height:4px;width:200px;background:var(--gold);border-radius:2px;transform-origin:left center}
+.cta-t{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:78px;line-height:1.1}
+.pill{align-self:flex-start;background:var(--gold2);color:#0d2340;font-weight:700;font-size:56px;padding:26px 58px;border-radius:90px;letter-spacing:.01em}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="prog" id="prog"></div>
+  <div class="marca">DI PALLACIO<span>ENTERPRISE</span></div>
+  <div id="cena"></div>
+  <div class="aviso" id="aviso"></div>
+</div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = p => 1 - Math.pow(1 - clamp(p), 3);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let SB = null, starts = [], total = 0, atual = -1, nos = [];
+
+function palavras(txt, delay, passo) {
+  return String(txt).split(/\s+/).map((w, i) => `<span class="w" data-a="up" data-d="${(delay + i * passo).toFixed(2)}">${esc(w)}</span>`).join("");
+}
+function linhas(txt) { return String(txt || "").split("\n").map(s => s.trim()).filter(Boolean); }
+
+function montar(c) {
+  const L = linhas(c.itens);
+  switch (c.enquadramento) {
+    case "pergunta":
+      return `<div class="rot" data-a="rule" data-d="0.1">${esc(c.destaque)}</div><h1 class="q">${palavras(c.titulo, 0.35, 0.11)}</h1>`;
+    case "titulo":
+      return `<div class="rot" data-a="rule" data-d="0.1">${esc(c.destaque)}</div><h1 class="t">${palavras(c.titulo, 0.3, 0.08)}</h1>` +
+        (c.itens ? `<p class="p" data-a="up" data-d="${(0.5 + String(c.titulo).split(/\s+/).length * 0.08 + 0.2).toFixed(2)}">${esc(c.itens)}</p>` : "");
+    case "clausula":
+      return `<div class="chip" data-a="up" data-d="0.1">${esc(c.destaque)}</div><h2 class="c">${palavras(c.titulo, 0.3, 0.08)}</h2>` +
+        `<div class="bloco" data-a="up" data-d="${(0.55 + String(c.titulo).split(/\s+/).length * 0.08 + 0.15).toFixed(2)}">${esc(c.itens)}</div>` +
+        (c.fonte ? `<div class="fonte" data-a="fade" data-d="1.6">${esc(c.fonte)}</div>` : "");
+    case "numero":
+      return `<div class="rot" data-a="rule" data-d="0.1">${esc(c.titulo)}</div>` +
+        `<div class="num"><span class="pre" data-a="up" data-d="0.3">${esc(c.prefixo || "")}</span><span class="n" data-a="count" data-d="0.4" data-v="${parseFloat(c.destaque)}" data-s="${esc(String(c.destaque).replace(/[\d.,]/g, ""))}">0${esc(String(c.destaque).replace(/[\d.,]/g, ""))}</span></div>` +
+        `<p class="p" data-a="up" data-d="1.5">${esc(c.itens)}</p>` + (c.fonte ? `<div class="fonte" data-a="fade" data-d="2.0">${esc(c.fonte)}</div>` : "");
+    case "lista":
+      return `<div class="rot" data-a="rule" data-d="0.1">${esc(c.destaque)}</div><h2 class="c">${palavras(c.titulo, 0.3, 0.08)}</h2>` +
+        `<div class="lista">${L.map((t, i) => `<div data-a="up" data-d="${(0.9 + i * 0.55).toFixed(2)}"><i></i><span>${esc(t)}</span></div>`).join("")}</div>`;
+    case "assinatura":
+      return `<div class="wm" data-a="up" data-d="0.1">${esc(c.destaque)}</div><div class="sub" data-a="fade" data-d="0.4">Enterprise · Família &amp; Associados</div>` +
+        `<div class="reg" data-a="rule" data-d="0.6"></div><div class="cta-t" data-a="up" data-d="0.9">${esc(c.titulo)}</div>` +
+        `<p class="p" data-a="up" data-d="1.4">${esc(L[0] || "")}</p><div class="pill" data-a="up" data-d="1.9">${esc((L[1] || "").replace(/^WhatsApp\s*/i, "WhatsApp  "))}</div>`;
+    default:
+      return `<h1 class="t">${esc(c.titulo)}</h1>`;
+  }
+}
+
+window.init = sb => {
+  SB = sb; let acc = 0; starts = SB.cenas.map(c => { const s = acc; acc += c.duracao; return s; }); total = acc;
+  document.getElementById("prog").innerHTML = SB.cenas.map(() => "<i><b></b></i>").join("");
+  document.getElementById("aviso").textContent = SB.marca.aviso || "";
+};
+window.total = () => total;
+
+window.renderAt = t => {
+  t = clamp(t, 0, total - 0.001);
+  let i = starts.length - 1; while (i > 0 && t < starts[i]) i--;
+  const c = SB.cenas[i], tl = t - starts[i];
+  const box = document.getElementById("cena");
+  if (i !== atual) { atual = i; box.innerHTML = montar(c); nos = [...box.querySelectorAll("[data-a]")]; }
+  for (const n of nos) {
+    const d = parseFloat(n.dataset.d || 0), k = n.dataset.a, p = ease((tl - d) / (k === "rule" ? 0.6 : 0.7));
+    if (k === "up") { n.style.opacity = p; n.style.transform = `translateY(${(1 - p) * 46}px)`; }
+    else if (k === "fade") { n.style.opacity = p; }
+    else if (k === "rule") { n.style.setProperty("--r", p); n.style.opacity = clamp(p * 3); if (n.classList.contains("reg")) n.style.transform = `scaleX(${p})`; }
+    else if (k === "count") {
+      const q = ease((tl - d) / 1.5), v = Math.round(parseFloat(n.dataset.v) * q);
+      n.textContent = v + n.dataset.s; n.style.opacity = clamp((tl - d) / 0.3);
+    }
+  }
+  const saida = clamp((c.duracao - tl) / 0.4);
+  box.style.opacity = saida; box.style.transform = `translateY(${(1 - saida) * -14}px)`;
+  document.querySelectorAll("#prog b").forEach((b, j) => { b.style.width = (j < i ? 100 : j === i ? (tl / c.duracao) * 100 : 0) + "%"; });
+};
+</script>
+</body>
+</html>
