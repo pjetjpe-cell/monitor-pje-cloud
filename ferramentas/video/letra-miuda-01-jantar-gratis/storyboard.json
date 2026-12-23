@@ -1,0 +1,25 @@
+{
+  "id": "letra-miuda-01-jantar-gratis",
+  "nome": "Letra Miúda · ep. 1 · Jantar grátis",
+  "tipo": "juridico",
+  "formato": "9:16",
+  "alvo": 42,
+  "objetivo": "Piloto de série dark: contar, com história fictícia, como uma cota é assinada sob pressão e levar o público a ler a cláusula de retenção.",
+  "publico": "Quem comprou ou pode comprar cota de resort",
+  "marca": {
+    "nome": "LETRA MIÚDA", "primaria": "#070606", "secundaria": "#e0a458", "texto": "#f3ead9",
+    "fonteTitulo": "Playfair Display", "fonteTexto": "Work Sans",
+    "cta": "Próximo episódio: os 7 dias",
+    "aviso": "História fictícia. Conteúdo informativo, não substitui consulta jurídica."
+  },
+  "cenas": [
+    {"id":"j01","papel":"gancho","enquadramento":"titulo","duracao":4.6,"titulo":"O jantar era grátis.","destaque":"A assinatura, não.","fala":"O jantar era grátis. A assinatura, não.","locucao":"O jantar era grátis. A assinatura... não.","visual":"Cloche sob um foco de luz; ao levantar, há um contrato no prato"},
+    {"id":"j02","papel":"gancho","enquadramento":"numero","duracao":5,"titulo":"Eram só 90 minutos.","destaque":"Viraram 4 horas.","fala":"Eram só 90 minutos. Viraram 4 horas.","locucao":"Eram só noventa minutos. Viraram quatro horas.","visual":"Relógio de parede acelerando"},
+    {"id":"j03","papel":"conteudo","enquadramento":"titulo","duracao":4.6,"titulo":"“Essa condição é só hoje.”","fala":"“Essa condição é só hoje.”","locucao":"Essa condição... é só hoje.","visual":"Duas silhuetas à mesa, luminária balançando"},
+    {"id":"j04","papel":"conteudo","enquadramento":"titulo","duracao":3.8,"titulo":"Ele assinou.","fala":"Ele assinou.","locucao":"Ele assinou.","visual":"Caneta assinando"},
+    {"id":"j05","papel":"conteudo","enquadramento":"titulo","duracao":6,"titulo":"Em casa, leu a página que ninguém leu em voz alta.","fala":"Em casa, leu a página que ninguém leu em voz alta.","locucao":"Em casa, leu a página que ninguém leu em voz alta.","visual":"Páginas correndo até a lupa parar numa cláusula"},
+    {"id":"j06","papel":"conteudo","enquadramento":"pergunta","duracao":7.5,"titulo":"Quanto a empresa pode reter se ele desistir?","destaque":"Depende do contrato, da data e do tipo de empreendimento.","fala":"Quanto a empresa pode reter se ele desistir? Depende do contrato, da data e do tipo de empreendimento.","locucao":"Quanto a empresa pode reter, se ele desistir? Depende do contrato, da data e do tipo de empreendimento.","visual":"Cláusula ampliada com marca-texto"},
+    {"id":"j07","papel":"conteudo","enquadramento":"titulo","duracao":4.5,"titulo":"Antes de assinar, ou de desistir, leia esta página.","fala":"Antes de assinar, ou de desistir, leia esta página.","locucao":"Antes de assinar, ou de desistir, leia esta página.","visual":"A página sozinha sob a luz"},
+    {"id":"j08","papel":"cta","enquadramento":"assinatura","duracao":6,"titulo":"No próximo episódio: os 7 dias.","destaque":"LETRA MIÚDA","fala":"No próximo episódio: os 7 dias.","locucao":"No próximo episódio: os sete dias.","visual":"Número 7 aceso no escuro e assinatura da série"}
+  ]
+}

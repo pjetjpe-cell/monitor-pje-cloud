@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Letra Miúda · ep. 1</title>
+<style>html,body{margin:0;background:#070606;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Noir em canvas: um objeto por cena, uma fonte de luz, âmbar e um único vermelho. Tudo é função do tempo. */
+const W = 1080, H = 1920, cv = document.getElementById("c"), g = cv.getContext("2d");
+const INK = "#f3ead9", AMB = "#e0a458", RED = "#d2452f", BLK = "#070606", PAP = "#e6dac0";
+const PF = '"Playfair Display"', WS = '"Work Sans"', DOC = '"Liberation Serif"';
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, p) => a + (b - a) * p;
+const seg = (t, a, b) => cl((t - a) / (b - a)), out = p => 1 - Math.pow(1 - cl(p), 3), io = p => (p = cl(p)) < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+let SB, st = [], total = 0, grao = [], po = [];
+
+function luz(x, y, rx, ry, a, cor = "255,196,120") {
+  g.save(); g.translate(x, y); g.scale(1, ry / rx);
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, rx); r.addColorStop(0, `rgba(${cor},${a})`); r.addColorStop(.45, `rgba(${cor},${a * .38})`); r.addColorStop(1, `rgba(${cor},0)`);
+  g.fillStyle = r; g.fillRect(-rx, -rx, rx * 2, rx * 2); g.restore();
+}
+function cone(x, y, x2, y2, larg, a) {
+  g.save(); g.filter = "blur(26px)"; const l = g.createLinearGradient(x, y, x2, y2); l.addColorStop(0, `rgba(255,205,140,${a})`); l.addColorStop(1, "rgba(255,205,140,0)");
+  g.fillStyle = l; g.beginPath(); g.moveTo(x - 26, y); g.lineTo(x + 26, y); g.lineTo(x2 + larg, y2); g.lineTo(x2 - larg, y2); g.closePath(); g.fill(); g.restore();
+}
+function quebra(s, max) { const o = []; let l = ""; for (const w of s.split(" ")) { const n = l ? l + " " + w : w; if (g.measureText(n).width > max && l) { o.push(l); l = w; } else l = n; } o.push(l); return o; }
+/* Texto palavra por palavra. Devolve o y final. */
+function txt(s, y, tam, t, d, { cor = INK, f = PF, it = false, peso = 700, passo = .1, lh = 1.12, x = 84, max = 900 } = {}) {
+  g.save(); g.font = `${it ? "italic " : ""}${peso} ${tam}px ${f}`; g.textBaseline = "alphabetic"; g.shadowColor = "rgba(0,0,0,.9)"; g.shadowBlur = 26;
+  let k = 0; const esp = g.measureText(" ").width;
+  for (const l of quebra(s, max)) { y += tam * lh; let cx = x;
+    for (const w of l.split(" ")) { const p = out((t - d - k++ * passo) / .45); if (p > 0) { g.globalAlpha = p; g.fillStyle = cor; g.fillText(w, cx, y + (1 - p) * 24); } cx += g.measureText(w).width + esp; } }
+  g.restore(); return y;
+}
+function folha(x, y, w, h, rot, n, op = {}) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.shadowColor = "rgba(0,0,0,.85)"; g.shadowBlur = 50; g.shadowOffsetY = 24;
+  const l = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); l.addColorStop(0, "#f0e5cc"); l.addColorStop(1, "#b9a67f"); g.fillStyle = l; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = "transparent";
+  g.fillStyle = "rgba(40,28,16,.8)"; g.fillRect(-w * .3, -h / 2 + h * .06, w * .6, h * .016);
+  sd = (op.sem || 11); for (let i = 0; i < n; i++) { const yy = -h / 2 + h * (.12 + i * .82 / n); if (op.pula && op.pula(i)) continue; g.fillStyle = "rgba(40,28,16,.42)"; g.fillRect(-w * .41, yy, w * (i % 7 === 6 ? .3 + rnd() * .3 : .78 + rnd() * .04), Math.max(2, h * .0055)); }
+  g.restore();
+}
+function caneta(x, y, rot, e = 1) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(e, e); g.shadowColor = "rgba(0,0,0,.7)"; g.shadowBlur = 26; g.shadowOffsetY = 16;
+  g.fillStyle = "#c9a15a"; g.beginPath(); g.moveTo(0, 0); g.lineTo(46, -13); g.lineTo(46, 13); g.closePath(); g.fill();
+  const l = g.createLinearGradient(0, -22, 0, 22); l.addColorStop(0, "#5a5048"); l.addColorStop(.3, "#1b1715"); l.addColorStop(1, "#050404"); g.fillStyle = l; g.beginPath(); g.roundRect(44, -21, 330, 42, 16); g.fill();
+  g.shadowColor = "transparent"; g.fillStyle = "#c9a15a"; g.fillRect(180, -21, 12, 42); g.restore();
+}
+const CENAS = [
+  t => { // cloche e contrato no prato
+    const sobe = io(seg(t, 1.9, 2.9)); cone(540, 560, 540, 1330, 430, .2); luz(540, 1270, 560, 210, .38);
+    g.fillStyle = "#15100c"; g.beginPath(); g.ellipse(540, 1330, 520, 116, 0, 0, 7); g.fill();
+    const p = g.createLinearGradient(180, 0, 900, 0); p.addColorStop(0, "#6d6256"); p.addColorStop(.4, "#f0e4d0"); p.addColorStop(1, "#4b4138");
+    g.fillStyle = p; g.beginPath(); g.ellipse(540, 1292, 390, 84, 0, 0, 7); g.fill(); g.fillStyle = "#b7a88f"; g.beginPath(); g.ellipse(540, 1286, 300, 58, 0, 0, 7); g.fill();
+    if (sobe > .02) { g.save(); g.translate(540, 1262); g.scale(1, .42); folha(0, 0, 330, 430, -.16, 16); g.restore(); caneta(500, 1282, -.42, .62); luz(540, 1240, 420, 190, .3 * sobe); }
+    g.save(); g.translate(0, -sobe * 560); g.globalAlpha = 1 - seg(t, 2.5, 3);
+    const d = g.createLinearGradient(230, 0, 850, 0); [[0, "#1c1815"], [.18, "#8b8074"], [.32, "#fff6e4"], [.45, "#9a8d7d"], [.75, "#3a332d"], [1, "#12100e"]].forEach(c => d.addColorStop(...c));
+    g.fillStyle = d; g.beginPath(); g.moveTo(236, 1282); g.bezierCurveTo(236, 870, 844, 870, 844, 1282); g.ellipse(540, 1282, 304, 58, 0, 0, Math.PI); g.closePath(); g.fill();
+    g.fillStyle = "#cdbfa9"; g.beginPath(); g.ellipse(540, 966, 34, 28, 0, 0, 7); g.fill(); g.fillStyle = "rgba(255,248,232,.7)"; g.beginPath(); g.ellipse(530, 958, 10, 7, 0, 0, 7); g.fill(); g.restore();
+    const y = txt("O jantar era grátis.", 330, 116, t, .1); txt("A assinatura, não.", y + 20, 116, t, 2.5, { cor: RED, it: true });
+  },
+  t => { // relógio
+    const cx = 540, cy = 1190, r = 300, h = 8 + 4 * io(seg(t, .5, 3.6)); luz(cx, cy, 620, 620, .22);
+    g.fillStyle = "#0e0b09"; g.beginPath(); g.arc(cx, cy, r + 30, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = "#8a6a3d"; g.stroke();
+    const f = g.createRadialGradient(cx - 90, cy - 120, 20, cx, cy, r); f.addColorStop(0, "#f2e6cd"); f.addColorStop(1, "#a08c67"); g.fillStyle = f; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill();
+    for (let i = 0; i < 60; i++) { g.save(); g.translate(cx, cy); g.rotate(i * Math.PI / 30); g.fillStyle = "#1a120b"; const m = i % 5 === 0; g.fillRect(m ? -5 : -2, -r + 16, m ? 10 : 4, m ? 42 : 18); g.restore(); }
+    const mao = (a, l, w, c) => { g.save(); g.translate(cx, cy); g.rotate(a); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 14; g.shadowOffsetX = 8; g.fillStyle = c; g.beginPath(); g.moveTo(-w, 36); g.lineTo(-w * .4, -l); g.lineTo(w * .4, -l); g.lineTo(w, 36); g.closePath(); g.fill(); g.restore(); };
+    g.save(); g.globalAlpha = .28 * seg(t, 1, 3.6); g.fillStyle = RED; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r - 70, 8 / 12 * 2 * Math.PI - Math.PI / 2, h / 12 * 2 * Math.PI - Math.PI / 2); g.closePath(); g.fill(); g.restore();
+    mao(h / 12 * 2 * Math.PI, 160, 12, "#1a120b"); mao(h * 2 * Math.PI, 236, 8, "#1a120b"); g.fillStyle = RED; g.beginPath(); g.arc(cx, cy, 16, 0, 7); g.fill();
+    const y = txt("Eram só 90 minutos.", 330, 104, t, .1); const q = out(seg(t, 2.2, 2.6));
+    if (q > 0) { g.save(); g.font = `700 104px ${PF}`; const ls = quebra("Eram só 90 minutos.", 900); g.strokeStyle = RED; g.lineWidth = 9; g.beginPath(); ls.forEach((l, i) => { const yy = 330 + 104 * 1.12 * (i + 1) - 30; g.moveTo(74, yy); g.lineTo(74 + (g.measureText(l).width + 20) * q, yy - 6); }); g.stroke(); g.restore(); }
+    txt("Viraram 4 horas.", y + 18, 104, t, 2.6, { cor: AMB, it: true });
+  },
+  t => { // silhuetas
+    const a = Math.sin(t * 2.1) * .13, lx = 540 + Math.sin(a) * 330, ly = 640 + Math.cos(a) * 250; cone(lx, ly + 40, lx + Math.sin(a) * 500, 1540, 480, .36); luz(lx, 1330, 620, 330, .34);
+    g.strokeStyle = "#2b2320"; g.lineWidth = 5; g.beginPath(); g.moveTo(540, 640); g.lineTo(lx, ly); g.stroke();
+    const pessoa = (x, y, e, inc) => { g.save(); g.translate(x, y); g.scale(e, Math.abs(e)); g.rotate(inc); g.fillStyle = "#050404"; g.beginPath(); g.ellipse(0, -250, 66, 82, 0, 0, 7); g.fill(); g.fillRect(-28, -190, 56, 60); g.beginPath(); g.moveTo(-190, 190); g.bezierCurveTo(-190, -90, -120, -130, 0, -140); g.bezierCurveTo(120, -130, 190, -90, 190, 190); g.closePath(); g.fill(); g.strokeStyle = "rgba(255,196,120,.5)"; g.lineWidth = 4; g.beginPath(); g.ellipse(0, -250, 66, 82, 0, -1.9, .2); g.stroke(); g.beginPath(); g.moveTo(20, -139); g.bezierCurveTo(120, -130, 190, -90, 190, 100); g.stroke(); g.restore(); };
+    pessoa(270 + 34 * out(seg(t, .6, 3.6)), 1290, 1.12, .1 + .08 * out(seg(t, .6, 3.6))); pessoa(830, 1330, -.92, -.04);
+    const m = g.createLinearGradient(0, 1400, 0, 1500); m.addColorStop(0, "#3b2716"); m.addColorStop(1, "#0c0806"); g.fillStyle = m; g.beginPath(); g.moveTo(90, 1420); g.lineTo(990, 1420); g.lineTo(1060, 1560); g.lineTo(20, 1560); g.closePath(); g.fill();
+    g.save(); g.translate(585, 1455); g.scale(1, .3); folha(0, 0, 210, 270, .1, 12); g.restore();
+    g.save(); g.translate(lx, ly); g.rotate(-a); g.fillStyle = "#1c1613"; g.beginPath(); g.moveTo(-30, -20); g.lineTo(30, -20); g.lineTo(104, 54); g.lineTo(-104, 54); g.closePath(); g.fill(); g.fillStyle = "#ffe2ad"; g.beginPath(); g.ellipse(0, 54, 92, 13, 0, 0, 7); g.fill(); g.restore();
+    txt("“Essa condição é só hoje.”", 330, 110, t, .5, { it: true, passo: .2 });
+  },
+  t => { // assinatura
+    luz(560, 1190, 700, 470, .32); folha(540, 1420, 1050, 1180, -.05, 24, { pula: i => i < 10 }); const x0 = 210, y0 = 1200;
+    g.save(); g.strokeStyle = "rgba(40,28,16,.75)"; g.lineWidth = 4; g.beginPath(); g.moveTo(160, 1262); g.lineTo(890, 1226); g.stroke(); g.font = `500 28px ${WS}`; g.fillStyle = "rgba(40,28,16,.75)"; g.translate(170, 1304); g.rotate(-.05); g.fillText("COMPRADOR", 0, 0); g.restore();
+    const n = 260, p = io(seg(t, .3, 2)), pt = i => { const u = i / n; return [x0 + u * 560 + Math.sin(u * 38) * 26 * (1 - u * .4), y0 - u * 26 + Math.sin(u * 38 + 1.2) * (74 - 52 * u) * (.55 + .45 * Math.sin(u * 9))]; };
+    g.save(); g.strokeStyle = "#14204a"; g.lineWidth = 8; g.lineJoin = g.lineCap = "round"; g.beginPath(); let q = pt(0); g.moveTo(...q); for (let i = 1; i <= n * p; i++) { q = pt(i); g.lineTo(...q); } if (p > 0) g.stroke(); g.restore();
+    const nb = g.createLinearGradient(0, 1380, 0, 1550); nb.addColorStop(0, "rgba(7,6,6,0)"); nb.addColorStop(1, BLK); g.fillStyle = nb; g.fillRect(0, 1380, W, 540); const s = out(seg(t, 2.1, 2.9)); caneta(q[0] + s * 260, q[1] - s * 160, -.72, 1.25); txt("Ele assinou.", 400, 138, t, 2, { passo: .25 });
+  },
+  t => { // páginas e lupa
+    luz(540, 1180, 640, 560, .24, "150,180,230"); const v = io(seg(t, .2, 3.4)) * 7, k = Math.floor(v), f = v - k;
+    g.save(); g.beginPath(); g.rect(0, 690, W, 860); g.clip(); for (const i of [1, 0]) { const y = 1190 + i * 1010 - f * 1010; folha(540, y, 700, 960, .015, 34, { sem: 20 + k + i }); }
+    const nov = g.createLinearGradient(0, 690, 0, 1550); nov.addColorStop(0, BLK); nov.addColorStop(.16, "rgba(7,6,6,0)"); nov.addColorStop(.86, "rgba(7,6,6,0)"); nov.addColorStop(1, BLK); g.fillStyle = nov; g.fillRect(0, 690, W, 860); g.restore();
+    const e = out(seg(t, 3, 4.1)), mx = mix(1240, 600, e), my = mix(1560, 1170, e), r = 190;
+    if (e > 0) { g.save(); g.translate(mx, my); g.rotate(.75); g.fillStyle = "#2a1a0f"; g.beginPath(); g.roundRect(r, -24, 270, 48, 20); g.fill(); g.restore(); g.save(); g.beginPath(); g.arc(mx, my, r, 0, 7); g.fillStyle = "#f1e6cd"; g.fill(); g.clip(); g.font = `700 42px ${DOC}`; g.fillStyle = "#231709"; g.fillText("CLÁUSULA 12", mx - 142, my - 50); g.fillStyle = "rgba(210,69,47,.35)"; g.fillRect(mx - 190, my - 8, 380 * out(seg(t, 4.1, 4.7)), 66); g.fillStyle = "#231709"; g.font = `700 56px ${DOC}`; g.fillText("poderá reter", mx - 150, my + 42); g.restore(); g.lineWidth = 18; g.strokeStyle = "#a67c40"; g.beginPath(); g.arc(mx, my, r, 0, 7); g.stroke(); g.lineWidth = 6; g.strokeStyle = "rgba(255,255,255,.55)"; g.beginPath(); g.arc(mx, my, r - 24, 3.5, 4.5); g.stroke(); }
+    txt("Em casa, leu a página que ninguém leu em voz alta.", 290, 92, t, .2, { passo: .16 });
+  },
+  t => { // cláusula ampliada
+    const l = g.createLinearGradient(0, 960, 0, 1480); l.addColorStop(0, "#eee2c8"); l.addColorStop(1, "#bfac85"); luz(540, 1200, 800, 520, .3); g.save(); g.translate(540, 1215); g.rotate(-.025); g.shadowColor = "#000"; g.shadowBlur = 60; g.fillStyle = l; g.fillRect(-470, -250, 940, 500); g.shadowColor = "transparent"; g.fillStyle = "#231709"; g.textBaseline = "alphabetic";
+    g.font = `700 42px ${DOC}`; g.fillText("CLÁUSULA 12 · DA DESISTÊNCIA", -410, -170); g.font = `400 46px ${DOC}`;
+    const L = ["Em caso de desistência do comprador,", "a vendedora poderá reter parte dos", "valores pagos, na forma e nos limites", "previstos neste contrato."]; const hi = [null, "poderá reter parte dos", "valores pagos,", null];
+    L.forEach((s, i) => { const y = -88 + i * 72; if (hi[i]) { const a = g.measureText(s.slice(0, s.indexOf(hi[i]))).width, w = g.measureText(hi[i]).width; g.fillStyle = "rgba(224,150,40,.6)"; g.fillRect(-414 + a, y - 40, (w + 8) * io(seg(t, .5 + i * .5, 1.1 + i * .5)), 54); } g.fillStyle = "#231709"; g.fillText(s, -410, y); }); g.font = `italic 400 26px ${DOC}`; g.fillStyle = "rgba(35,23,9,.6)"; g.fillText("texto ilustrativo", -410, 218); g.restore();
+    const y = txt("Quanto a empresa pode reter se ele desistir?", 260, 90, t, .2, { passo: .12 }); txt("Depende do contrato, da data e do tipo de empreendimento.", y + 26, 54, t, 3, { cor: AMB, f: WS, passo: .13, lh: 1.32 });
+  },
+  t => { // a página sozinha
+    cone(540, 640, 540, 1500, 380, .3); luz(540, 1480, 520, 120, .3); const y = 1190 + Math.sin(t * 1.4) * 10; folha(540, y, 430, 590, .035, 30, { sem: 27 }); g.save(); g.translate(540, y); g.rotate(.035); g.globalAlpha = out(seg(t, 1.6, 2.4)); g.fillStyle = "rgba(210,69,47,.55)"; g.fillRect(-180, 30, 350, 58); g.restore();
+    txt("Antes de assinar, ou de desistir, leia esta página.", 280, 96, t, .15, { passo: .15 });
+  },
+  t => { // próximo episódio
+    const pis = t < .9 ? [1, 0, 1, 0, .3, 1, 0, 1, 1][Math.floor(t * 10)] ?? 1 : 1 - .05 * Math.sin(t * 9); luz(540, 740, 640, 640, .3 * pis, "225,80,50");
+    g.save(); g.textAlign = "center"; g.globalAlpha = .12 + .88 * pis; g.shadowColor = RED; g.shadowBlur = 90 * pis; g.fillStyle = "#f0644a"; g.font = `700 620px ${PF}`; g.fillText("7", 540, 850); g.restore();
+    txt("No próximo episódio: os 7 dias.", 1040, 84, t, 1, { passo: .13, max: 840 }); g.save(); g.globalAlpha = out(seg(t, 2.6, 3.3)); g.fillStyle = "#a67c40"; g.fillRect(84, 1290, 160 * out(seg(t, 2.6, 3.3)), 4); g.font = `700 40px ${WS}`; g.letterSpacing = "12px"; g.fillStyle = AMB; g.fillText("LETRA MIÚDA", 84, 1360); g.letterSpacing = "0px"; g.font = `500 32px ${WS}`; g.fillStyle = "rgba(243,234,217,.75)"; g.fillText("Série informativa da Di Pallacio Enterprise", 84, 1412); g.restore();
+  }
+];
+window.init = sb => {
+  SB = sb; let a = 0; st = sb.cenas.map(c => { const s = a; a += c.duracao; return s; }); total = a;
+  for (let k = 0; k < 6; k++) { const o = document.createElement("canvas"); o.width = o.height = 270; const x = o.getContext("2d"), im = x.createImageData(270, 270); for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 26; } x.putImageData(im, 0, 0); grao.push(o); }
+  po = Array.from({ length: 46 }, () => [rnd() * W, 600 + rnd() * 900, 1 + rnd() * 3, rnd() * 6, .4 + rnd()]);
+};
+window.total = () => total;
+window.renderAt = t => {
+  t = cl(t, 0, total - 1e-3); let i = st.length - 1; while (i && t < st[i]) i--; const tl = t - st[i], d = SB.cenas[i].duracao;
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = BLK; g.fillRect(0, 0, W, H); CENAS[i](tl, d);
+  for (const [x, y, r, f, v] of po) { g.globalAlpha = .16 + .14 * Math.sin(t * v + f); g.fillStyle = "#ffd9a0"; g.beginPath(); g.arc((x + t * 9 * v) % W, y - Math.sin(t * .4 + f) * 40, r, 0, 7); g.fill(); } g.globalAlpha = 1;
+  const v = g.createRadialGradient(540, 860, 760, 540, 900, 1300); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.85)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = "overlay"; const q = grao[Math.floor(t * 12) % 6]; for (let y = 0; y < H; y += 540) for (let x = 0; x < W; x += 540) g.drawImage(q, x, y, 540, 540); g.globalCompositeOperation = "source-over";
+  g.font = `700 26px ${WS}`; g.letterSpacing = "7px"; g.fillStyle = AMB; g.fillText("LETRA MIÚDA", 84, 214); const w = g.measureText("LETRA MIÚDA ").width; g.letterSpacing = "3px"; g.font = `500 26px ${WS}`; g.fillStyle = "rgba(243,234,217,.6)"; g.fillText("EP. 1", 84 + w + 8, 214); g.letterSpacing = "0px";
+  g.font = `500 25px ${WS}`; g.fillStyle = "rgba(243,234,217,.72)"; g.fillText(SB.marca.aviso, 84, 1590);
+  const pr = Math.max(i ? 1 - tl / .14 : 0, i < st.length - 1 ? 0 : 1 - (d - tl) / .7); if (pr > 0) { g.fillStyle = `rgba(0,0,0,${cl(pr)})`; g.fillRect(0, 0, W, H); }
+};
+</script></body></html>
