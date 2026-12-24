@@ -34,7 +34,23 @@ Escreva como se falasse com um locutor:
 Para um diálogo com duas vozes, use o modo multi-speaker do AI Studio e marque as falas com o
 nome de cada personagem.
 
-## Cota gratuita
+## Cota gratuita (medida em 08/12/2026, na chave do escritório)
 
-O AI Studio tem limite diário por modelo no plano gratuito. Se aparecer erro 429, espere ou
-ative o faturamento no projeto do Google Cloud (pergunte ao usuário antes).
+| Recurso | Plano gratuito |
+|---|---|
+| Voz `gemini-3.8-flash-tts` | 3 pedidos/minuto, **10 por dia** |
+| Voz `gemini-2.5-flash-preview-tts` e `gemini-2.5-pro-preview-tts` | cota própria (cada modelo tem a sua) |
+| Imagem (`gemini-3.1-flash-image`, `gemini-2.5-flash-image`) | **0**: pela API só com faturamento ativo |
+
+- O script espera sozinho o limite por minuto. No limite diário, use `--modelo` com outro modelo de voz.
+- Imagem sem faturamento: gere na interface (AI Studio, app Gemini ou o próprio Flow), que é gratuita
+  dentro dos limites da conta, e salve o arquivo na pasta do projeto.
+- Ativar faturamento tem custo: pergunte ao usuário antes.
+
+## O que aprendemos no primeiro teste
+
+- Direção e texto na mesma linha fazem a voz **ler a direção em voz alta**. O script usa o roteiro
+  estruturado (PERFIL DE ÁUDIO / NOTAS DO DIRETOR / TRANSCRIÇÃO), e a voz lê só a transcrição.
+- O modelo às vezes **repete o texto**; o script mede a duração e gera de novo quando passa do esperado.
+- Escreva o nome como se fala: "Di Palácio", não "DI PALLACIO" (uma voz disse "Deep Palace").
+- `systemInstruction` não é aceito pelos modelos de voz.

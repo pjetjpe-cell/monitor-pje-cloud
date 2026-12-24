@@ -8,7 +8,8 @@ Fonte: YouTube `XAy4qR8msG0`, tutorial em português sobre fazer vídeos de moti
 - IDE agêntica gratuita do Google, "praticamente igual ao Claude Code": abre uma pasta de projeto,
   lê os arquivos e executa tarefas. Login com conta Google.
 - O autor cita dois modelos novos dentro dele ("Neon", comparado ao Opus, e "Hydrogen", no plano
-  gratuito, comparado ao Sonnet). Os nomes vêm do vídeo; não foram verificados.
+  gratuito, comparado ao Sonnet). Confirmado em 24/12/2026: a API do AI Studio lista
+  `gemini-4-neon` e `gemini-4-hydrogen`, além de `antigravity-preview-latest`.
 - O projeto pode ficar no computador ou na nuvem (Drive/GitHub). O agente consulta as pastas
   sozinho, então não é preciso reenviar o material a cada pedido.
 

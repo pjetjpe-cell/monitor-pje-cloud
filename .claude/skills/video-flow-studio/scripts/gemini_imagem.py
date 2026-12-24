@@ -16,8 +16,9 @@ def main():
     ap.add_argument('--prompt', required=True); ap.add_argument('--saida', required=True)
     ap.add_argument('--formato', default='9:16', help='9:16, 16:9, 1:1, 4:5…')
     ap.add_argument('--ref', action='append', default=[], help='imagem de referência (pode repetir)')
+    ap.add_argument('--modelo', help='força um modelo (ex.: models/gemini-2.5-flash-image)')
     x = ap.parse_args()
-    modelo = escolher('image', preferir=('flash',), evitar=('imagen',))
+    modelo = x.modelo or escolher('image', preferir=('flash',), evitar=('imagen',))
     conteudo = [{'inlineData': {'mimeType': mimetypes.guess_type(r)[0] or 'image/png', 'data': b64(r)}} for r in x.ref]
     conteudo.append({'text': x.prompt})
     r = gerar(modelo, {'contents': [{'parts': conteudo}],

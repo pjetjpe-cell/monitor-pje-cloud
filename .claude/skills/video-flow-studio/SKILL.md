@@ -1,6 +1,6 @@
 ---
 name: video-flow-studio
-description: Produz vídeos (Reels, Shorts, YouTube) da DI PALLACIO com o método "referência → biblioteca de estilo → réplica → plano → geração", usando o Google Flow (Veo) para cenas filmadas, o Google AI Studio (Gemini) para analisar referências, narrar com voz humana (inclusive sotaque pernambucano) e gerar imagens (Nano Banana), e o Estúdio de Vídeo do repositório para textos, gráficos e montagem final. Use quando o usuário pedir "faz um vídeo", "Reels", "motion design", "usa o Flow", "usa o AI Studio", "copia o estilo deste vídeo", "voz humana/pernambucana", ou mandar um vídeo de referência.
+description: Produz vídeos (Reels, Shorts, YouTube) e personagens de IA recorrentes da DI PALLACIO com o método "referência → biblioteca de estilo → réplica → plano → geração", usando o Google Flow (Veo) para cenas filmadas, o Google AI Studio (Gemini) para analisar referências, narrar com voz humana (inclusive sotaque pernambucano) e gerar imagens (Nano Banana), e o Estúdio de Vídeo do repositório para textos, gráficos e montagem final. Use quando o usuário pedir "faz um vídeo", "Reels", "motion design", "usa o Flow", "usa o AI Studio", "copia o estilo deste vídeo", "voz humana/pernambucana", "personagem de IA", "avatar", "trocar a pessoa do vídeo", ou mandar um vídeo de referência.
 ---
 
 # Vídeo com Google Flow + AI Studio
@@ -28,6 +28,8 @@ superior direito que é essa conta.
    Jurídico: sem prometer resultado, sem dados de cliente, aviso "não substitui consulta".
 2. **Referências (3 vídeos).** Peça 3 referências do estilo desejado (Pinterest, Instagram, YouTube)
    ou ofereça buscar. Para cada uma: `python3 scripts/analisar_referencia.py <url|arquivo> --saida estilos/<nome>/refN --gemini`.
+   O YouTube bloqueia downloads da nuvem com frequência; com `--gemini` o script cai sozinho para o
+   Gemini assistindo pelo link (ou use `--so-gemini` direto).
    Leia as folhas de contato (Read nas imagens) e a `ficha.json`.
 3. **Biblioteca de estilo.** Junte as 3 fichas em `estilos/<nome>/ESTILO.md`: paleta, fontes,
    movimentos com easing, transições, duração média de plano, BPM, estrutura gancho→CTA, som, e
@@ -44,7 +46,10 @@ superior direito que é essa conta.
    - Voz: `python3 scripts/gemini_tts.py amostras --texto "<1ª frase>"` → o usuário escolhe a voz
      → `gemini_tts.py roteiro projeto.json --voz <Escolhida> --estilo "<direção>"`.
      Para sotaque, escreva a direção: "sotaque pernambucano de Recife, natural, ritmo de conversa".
-   - Imagens/quadros-chave: `scripts/gemini_imagem.py --formato 9:16`.
+   - Imagens/quadros-chave: `scripts/gemini_imagem.py --formato 9:16` (pela API exige faturamento;
+     sem ele, gere na interface do AI Studio, do app Gemini ou do Flow).
+   - Voz: no plano gratuito são 10 falas por dia por modelo; para um roteiro longo, junte as cenas
+     em poucas falas ou use `--modelo` para trocar de modelo.
    - Cenas filmadas: `python3 scripts/plano_para_flow.py plano.json > flow_prompts.md` e gere no
      Flow pelo navegador (ver `references/google-flow.md`). Baixe os clipes para `clipes/`.
    - Texto, números e gráficos: renderize no Estúdio (`ferramentas/video/black-november/` é o modelo).
@@ -55,6 +60,14 @@ superior direito que é essa conta.
    para conferir a pronúncia.
 10. **Salvar o aprendizado.** Atualize `estilos/<nome>/ESTILO.md` com o que funcionou e o que deu
     errado, para o próximo vídeo sair mais barato e mais rápido.
+
+## Personagem de IA (apresentador fixo)
+
+Para um "rosto" recorrente do canal, siga `references/personagem-ia.md` com os prompts de
+`modelos/prompts-personagem.md`: ficha do personagem no Nano Banana → retratos 9:16 → Flow
+"Ingredients to Video" (ou vídeo de referência) → voz escolhida no Gemini TTS. Personagem sempre
+**original** e vídeo base **nosso**; nunca trocar a pessoa de um vídeo viral de terceiros nem usar
+personagens de filmes ou desenhos.
 
 ## Onde roda cada parte
 
