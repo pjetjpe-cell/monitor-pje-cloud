@@ -24,7 +24,7 @@ O personagem vem da ficha, nunca da memória. O que a ficha não diz é "não de
 4. **Gerar** com o texto de `personagens.py prompts` e a imagem oficial anexada. Uma cena por vez.
 5. **Revisar:** `personagens.py quadros clipe.mp4 --saida q/` e o agente `revisor-antialucinacao`. Reprovou, gere de novo com a correção; no máximo 2 tentativas por cena, depois avise.
 6. **Montar** no Estúdio, com a tarja "Personagem criado com IA".
-7. **Guardar** no Drive, na pasta do personagem, em `CENAS/`: clipe, `ultimo.png` e o prompt usado.
+7. **Guardar** no Drive, na pasta do personagem, em `CENAS/`: clipe, `ultimo.png` e o prompt usado. Ao enviar imagem ou vídeo pelo conector, use `disableConversionToGoogleType: true`; sem isso o Drive troca o PNG por um documento de texto.
 
 ## Continuação perfeita
 
