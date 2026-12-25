@@ -184,15 +184,15 @@
    "tom": "Elegante, direta e simpática.",
    "apresenta_como": "apresentadora do escritório",
    "voz": {
-    "tipo": "a definir",
+    "tipo": "sintetica",
     "motor": "",
     "nome": "",
     "situacao": "a escolher",
     "direcao": "Mulher de cerca de 30 anos de Recife, sotaque pernambucano natural, tom seguro e simpático"
    },
    "autorizacao": {
-    "tipo": "a confirmar",
-    "situacao": "pendente"
+    "tipo": "virtual",
+    "situacao": "virtual"
    }
   },
   {
