@@ -31,7 +31,13 @@ Este projeto inclui 10 skills especializadas. Use `/nome-da-skill` para invocar:
 | `/gav-whatsapp` | Baixa os documentos do cliente no WhatsApp Web e arquiva no Drive |
 | `/gav-peticao` | Monta a inicial pelo PREENCHEDOR DE PETIÇÃO INTERATIVO |
 
-As três se apoiam nos CLIs de `ferramentas/` (ver `ferramentas/README.md`), que
+### Vídeo
+
+| Skill | Descrição |
+|-------|-----------|
+| `/video-flow-studio` | Vídeos da DI PALLACIO: referência → biblioteca de estilo → réplica → plano → geração. Cenas no Google Flow (Veo), voz humana e imagens pelo Google AI Studio (Gemini TTS, Nano Banana), textos e montagem no Estúdio (`ferramentas/video/`) |
+
+As três skills GAV se apoiam nos CLIs de `ferramentas/` (ver `ferramentas/README.md`), que
 fazem o trabalho mecânico de forma determinística e **conferem o resultado**
 antes de aprovar. Duas travas estruturais: etapa não roda fora de ordem e campo
 não entra no dossiê sem fonte.

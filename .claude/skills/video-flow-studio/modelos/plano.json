@@ -1,0 +1,19 @@
+{
+  "titulo": "Exemplo: distrato de multipropriedade em 20 s",
+  "formato": "9:16",
+  "estilo_prefixo": "Cinematic vertical 9:16, warm black and gold palette, soft volumetric light, shallow depth of field, 35mm film grain, slow elegant camera, no text, no logos.",
+  "bpm": 118,
+  "planos": [
+    {"tempo": "00:00–00:03", "gerar": "flow", "modo": "Text to Video", "batida": "entra no 1º tempo",
+     "prompt": "A worried Brazilian couple at a kitchen table at night looking at a resort timeshare bill, papers spread out",
+     "camera": "slow push-in", "audio": "room tone, distant ceiling fan",
+     "narracao": "Você ainda paga cota de resort que não usa?"},
+    {"tempo": "00:03–00:06", "gerar": "estudio", "tipo": "texto animado", "tela": "BLACK NOVEMBER com impacto e raios dourados"},
+    {"tempo": "00:06–00:12", "gerar": "estudio", "tipo": "cartões 13% · 14% · 15%", "tela": "escada de honorários pela data de envio"},
+    {"tempo": "00:12–00:16", "gerar": "flow", "modo": "Frames to Video", "quadro_inicial": "quadros/alivio.png",
+     "prompt": "The same couple smiling with relief, sunlight through the window, folding the papers",
+     "camera": "gentle dolly-out", "audio": "soft morning ambience", "batida": "drop",
+     "narracao": "E é zero de entrada."},
+    {"tempo": "00:16–00:20", "gerar": "estudio", "tipo": "CTA", "tela": "Comente EU QUERO"}
+  ]
+}
