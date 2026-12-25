@@ -59,10 +59,11 @@
    "apresenta_como": "assistente virtual (IA) do escritório; não dá parecer jurídico e encaminha a um advogado",
    "voz": {
     "tipo": "sintetica",
-    "motor": "",
-    "nome": "",
-    "situacao": "a escolher",
-    "direcao": "Mulher jovem de Recife, sotaque pernambucano natural, voz meiga e calma, acolhedora"
+    "motor": "higgsfield",
+    "nome": "Livia",
+    "situacao": "escolhida",
+    "direcao": "Mulher jovem de Recife, sotaque pernambucano natural, voz meiga e calma, acolhedora",
+    "id": "984ddbed-83d3-5388-84ce-02fe6c24befa"
    },
    "autorizacao": {
     "tipo": "virtual",
