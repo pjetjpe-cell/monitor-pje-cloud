@@ -43,7 +43,9 @@ superior direito que é essa conta.
    movimento de câmera e onde é gerado (`flow` ou `estudio`). Se o plano não tiver batida, tempo e
    narração por trecho, está incompleto. **Mostre ao usuário e espere aprovação.**
 7. **Geração.**
-   - Voz: `python3 scripts/gemini_tts.py amostras --texto "<1ª frase>"` → o usuário escolhe a voz
+   - Voz da marca: **Orus** (escolhida em 25/12/2026), já é o padrão do script:
+     `gemini_tts.py roteiro projeto.json` usa Orus e o sotaque pernambucano sem precisar de opções.
+     Para testar outra voz: `python3 scripts/gemini_tts.py amostras --texto "<1ª frase>"` → o usuário escolhe a voz
      → `gemini_tts.py roteiro projeto.json --voz <Escolhida> --estilo "<direção>"`.
      Para sotaque, escreva a direção: "sotaque pernambucano de Recife, natural, ritmo de conversa".
    - Imagens/quadros-chave: `scripts/gemini_imagem.py --formato 9:16` (pela API exige faturamento;

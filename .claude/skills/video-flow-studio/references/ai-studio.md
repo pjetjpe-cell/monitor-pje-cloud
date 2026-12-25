@@ -47,6 +47,18 @@ nome de cada personagem.
   dentro dos limites da conta, e salve o arquivo na pasta do projeto.
 - Ativar faturamento tem custo: pergunte ao usuário antes.
 
+## Voz da marca
+
+**Orus** (masculina), escolhida pelo escritório em 25/12/2026 entre 6 amostras com sotaque
+pernambucano. Foi aprovada gerada no `gemini-3.8-flash-tts`. No limite diário desse modelo, use
+`--modelo models/gemini-2.5-flash-preview-tts` mantendo a voz Orus e confira se soa igual antes de
+misturar falas dos dois modelos no mesmo vídeo.
+
+O `gemini_tts.py` faz isso sozinho: tenta 2 vezes em cada modelo de voz e passa para o próximo
+quando o áudio sai longo demais. Em 25/12/2026 o `gemini-3.8-flash-tts` passou a devolver 29 a 46 s
+para frases de 20 palavras (leitura da direção ou repetição), enquanto o `gemini-2.5-flash-preview-tts`
+com a Orus saiu limpo. O script também corta o silêncio das pontas antes de medir e de salvar.
+
 ## O que aprendemos no primeiro teste
 
 - Direção e texto na mesma linha fazem a voz **ler a direção em voz alta**. O script usa o roteiro
