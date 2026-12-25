@@ -102,7 +102,7 @@ function renderElenco() {
   renderFicha();
 }
 const AUT = { virtual: 'Personagem virtual (não é pessoa real)', pendente: 'Pessoa real ou a confirmar: falta o termo assinado', assinada: 'Pessoa real com termo assinado' };
-const MOT = { '': 'Ainda não escolhida', gemini: 'Sintética: Google AI Studio (Gemini)', elevenlabs: 'Sintética: ElevenLabs no Higgsfield', gravacao: 'Gravação feita pela própria pessoa', clone: 'Clone da voz da pessoa' };
+const MOT = { '': 'Ainda não escolhida', gemini: 'Sintética: Google AI Studio (Gemini)', higgsfield: 'Sintética: Seed Audio no Higgsfield', elevenlabs: 'Sintética: ElevenLabs no Higgsfield', gravacao: 'Gravação feita pela própria pessoa', clone: 'Clone da voz da pessoa' };
 function renderFicha() {
   const box = $('#ficha');
   if (V.novo) return renderNovo(box);
@@ -312,7 +312,9 @@ async function salvarFicha() {
   const p = pers(V.sel), aut = $('#fi-aut').value, motor = $('#fi-mot').value;
   if (motor === 'clone' && aut !== 'assinada') return diz('#fi-msg', 'Clone de voz só com o termo assinado.', 1);
   const d = JSON.parse(JSON.stringify(p)); delete d.id;
-  d.ambientes = $('#fi-amb').value.split('\n').map(x => x.trim()).filter(Boolean); d.voz = { ...d.voz, motor, nome: $('#fi-voz').value.trim(), direcao: $('#fi-dir').value.trim() }; d.autorizacao = { ...d.autorizacao, situacao: aut };
+  d.ambientes = $('#fi-amb').value.split('\n').map(x => x.trim()).filter(Boolean); const nv = $('#fi-voz').value.trim(), igual = motor === (d.voz.motor || '') && nv === d.voz.nome;
+  d.voz = { ...d.voz, motor, nome: nv, direcao: $('#fi-dir').value.trim() };
+  if (!igual) { d.voz.id = ''; d.voz.situacao = motor && nv ? 'escolhida' : 'a escolher'; } d.autorizacao = { ...d.autorizacao, situacao: aut };
   try { await gravar('personagens/' + p.id, d); Object.assign(p, d); renderElenco(); conferir(); diz('#fi-msg', 'Ficha salva.'); } catch (e) { diz('#fi-msg', 'Não salvou: ' + e.message, 1); }
 }
 

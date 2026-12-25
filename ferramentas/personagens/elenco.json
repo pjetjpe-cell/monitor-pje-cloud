@@ -185,10 +185,11 @@
    "apresenta_como": "apresentadora do escritório",
    "voz": {
     "tipo": "sintetica",
-    "motor": "",
-    "nome": "",
-    "situacao": "a escolher",
-    "direcao": "Mulher de cerca de 30 anos de Recife, sotaque pernambucano natural, tom seguro e simpático"
+    "motor": "higgsfield",
+    "nome": "Marisol",
+    "situacao": "escolhida",
+    "direcao": "Mulher de cerca de 30 anos de Recife, sotaque pernambucano natural, tom seguro e simpático",
+    "id": "75e72cd5-011b-4130-a474-e8b1ab341f04"
    },
    "autorizacao": {
     "tipo": "virtual",

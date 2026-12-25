@@ -43,6 +43,7 @@ O personagem vem da ficha, nunca da memória. O que a ficha não diz é "não de
 ## Voz
 
 - **Sintética** (Sara e personagens virtuais): `video-flow-studio/scripts/gemini_tts.py amostras` com a `direcao` da ficha. O usuário escolhe; grave motor e nome na ficha. Depois disso, a mesma voz em todas as cenas.
+- **Voz já escolhida:** com `voz.situacao = "escolhida"`, não gere outras amostras. Se `voz.motor = "higgsfield"`, use `seed_audio` com `voice_type: preset` e o `voz.id` da ficha, sem mudar velocidade nem tom. O plano grátis aceita uma geração por vez. Sem saldo, avise antes de trocar de voz: voz diferente quebra a continuidade.
 - **Clone de pessoa real:** só com `autorizacao.situacao = "assinada"` na ficha. Sem o termo, use voz sintética ou a gravação que a própria pessoa fez para aquele vídeo.
 - Confira toda narração transcrevendo de volta e comparando palavra por palavra com o roteiro.
 
