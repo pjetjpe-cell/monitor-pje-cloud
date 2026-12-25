@@ -78,3 +78,8 @@ e as falas em `voz20/fala1.wav` (0–3,917 s) e `voz20/fala2.wav` (8,40–10,0 s
 VOZ_GRAVADA=1 python3 mix.py projeto20.json audio20.wav
 node render.mjs "$PWD/black-november.html" projeto20.json mudo20.mp4
 ```
+
+## Personagens
+
+Vídeos com Sara, Weiden, Gil e outros usam a skill `/estudio-personagens`. A ficha, o validador e a medida de emenda ficam em `ferramentas/personagens/`.
+Mudou o `elenco.json`? Rode `python3 personagens.py pagina` para atualizar as regras do Estúdio.

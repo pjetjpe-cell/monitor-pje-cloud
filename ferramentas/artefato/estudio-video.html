@@ -1,4 +1,5 @@
 <title>Estúdio de Vídeo IA</title>
+<meta name="claude:search" content="Estúdio de vídeo da Di Pallacio: roteiro com prévia animada, elenco de personagens de IA com ficha travada, montagem de cenas e propaganda, revisor antialucinação que compara o clipe com a imagem oficial, controle de créditos por plataforma e aprendizados do YouTube. Editor de Reels e Shorts, storyboard, avatar.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,6 +170,7 @@ a { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
+<link rel="stylesheet" href="personagens.css">
 
 <header class="topo">
   <div class="wrap">
@@ -186,6 +188,7 @@ a { color: var(--accent); }
   <div class="wrap">
     <nav class="abas" role="tablist" aria-label="Seções">
       <button role="tab" data-aba="roteiro" aria-selected="true">Roteiro e prévia</button>
+      <button role="tab" data-aba="personagens" aria-selected="false">Personagens</button>
       <button role="tab" data-aba="prompt" aria-selected="false">Prompt para o Claude Code</button>
       <button role="tab" data-aba="ffmpeg" aria-selected="false">Receitas FFmpeg</button>
       <button role="tab" data-aba="guia" aria-selected="false">Guia de ferramentas</button>
@@ -289,6 +292,9 @@ a { color: var(--accent); }
       </aside>
     </div>
   </section>
+
+  <!-- PERSONAGENS (personagens.js) -->
+  <section class="painel" id="aba-personagens"></section>
 
   <!-- PROMPT -->
   <section class="painel" id="aba-prompt">
@@ -563,7 +569,7 @@ async function conectar() {
     if (!S.projetos[S.ativo]) { S.ativo = maisRecente(); render = true; }
     gravarLocal();
     if (!S.sujo && !S.salvando) setStatus('salvo');
-    if (render === true) renderTudo(); else if (render) renderSeletor();
+    if (render === true) { renderTudo(); dispatchEvent(new Event('estudio:projeto')); } else if (render) renderSeletor();
   }, e => setStatus('erro', 'Sem conexão com o banco'));
 }
 // JSON com chaves ordenadas, para comparar o que veio do banco com o que está na tela
@@ -751,7 +757,7 @@ $('#btn-cena').addEventListener('click', () => {
 });
 
 // ---------- projetos ----------
-function abrir(id) { flush(); pausar(); S.ativo = id; tAtual = 0; gravarLocal(); fecharIA(); renderTudo(); }
+function abrir(id) { flush(); pausar(); S.ativo = id; tAtual = 0; gravarLocal(); fecharIA(); renderTudo(); dispatchEvent(new Event('estudio:projeto')); }
 function criar(p) { p._novo = true; S.projetos[p.id] = p; abrir(p.id); mudou(); }
 $('#sel-proj').addEventListener('change', e => abrir(e.target.value));
 $('#btn-novo').addEventListener('click', () => { $('#novo-painel').hidden = false; $('#btn-novo-fechar').hidden = !ativo(); $('#novo-painel').scrollIntoView({ block: 'nearest' }); });
@@ -772,7 +778,8 @@ function mostrarAba(nome) {
   $$('nav.abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.aba === nome)));
   $$('.painel').forEach(p => p.classList.toggle('ativo', p.id === 'aba-' + nome));
   if (nome === 'prompt') renderPrompt();
-  if (nome === 'roteiro') desenharParado(); else pausar();
+  if (nome === 'personagens') dispatchEvent(new Event('estudio:projeto'));
+  if (nome === 'roteiro') { renderCenas(); desenharParado(); } else pausar();
 }
 $('nav.abas').addEventListener('click', e => { const b = e.target.closest('[data-aba]'); if (b) mostrarAba(b.dataset.aba); });
 
@@ -1385,6 +1392,8 @@ $('#btn-revisar').addEventListener('click', async () => {
 
 // Gancho para renderizar quadro a quadro fora do navegador (Playwright + FFmpeg)
 window.estudioRender = { desenhar: t => desenhar(t), total: () => total(ativo()), fontes: () => carregarFontes(), canvas: cv };
+// Usado pela aba Personagens (personagens.js)
+window.estudio = { ativo, base, cena, criar, mudou, mostrarAba, copiar };
 
 // ---------- início ----------
 renderModelos();
@@ -1397,3 +1406,5 @@ if (document.fonts) document.fonts.ready.then(desenharParado);
 addEventListener('pagehide', flush);
 })();
 </script>
+<script src="regras-video.js"></script>
+<script src="personagens.js"></script>
