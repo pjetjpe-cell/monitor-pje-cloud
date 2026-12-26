@@ -61,3 +61,9 @@ base é **gravação nossa** (ou com licença).
 - Vídeo base nosso ou licenciado; nunca o vídeo viral de outro criador.
 - Avise que é conteúdo gerado por IA quando a plataforma pedir (Instagram, TikTok e YouTube têm o selo).
 - Publicidade da advocacia (Provimento OAB 205/2021): o personagem informa, não promete resultado.
+
+## Personagens já criados
+
+| Nome | Tipo | Ficha e kit | Voz |
+|---|---|---|---|
+| Gil | virtual (confirmado pelo escritório em 25/12/2026) | Drive `VIDEOS e AVATAR / GIL` | Marisol (Seed Audio, Higgsfield) |

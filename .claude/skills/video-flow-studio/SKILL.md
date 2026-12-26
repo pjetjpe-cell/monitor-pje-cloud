@@ -71,6 +71,18 @@ Para um "rosto" recorrente do canal, siga `references/personagem-ia.md` com os p
 **original** e vídeo base **nosso**; nunca trocar a pessoa de um vídeo viral de terceiros nem usar
 personagens de filmes ou desenhos.
 
+## Gerar nos sites pelo navegador
+
+Sem crédito ou sem API, gere nos próprios sites (Google Vids, Flow, Kling AI, PixVerse, Higgsfield,
+app Gemini) clicando no Chrome do usuário com "Entrar com o Google", na ordem de contas e com as
+regras de `references/geracao-no-navegador.md`. Atualize o diário dessa página a cada uso.
+
+## Personagens do escritório
+
+Ficam no Drive em `VIDEOS e AVATAR / <NOME>` (ficha, voz, `KIT PARA GERAR`, `GERADOS`). Leia a ficha
+antes de gerar qualquer coisa com o personagem. Primeiro personagem: **Gil** (virtual; voz Marisol,
+Seed Audio, no Higgsfield).
+
 ## Onde roda cada parte
 
 - **API do AI Studio (voz, imagem, análise):** roda na nuvem do Claude. Precisa da chave da conta
