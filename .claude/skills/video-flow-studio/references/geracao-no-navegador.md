@@ -49,4 +49,6 @@ Em cada site:
 
 | Data | Site | Conta | O que gerou | Créditos | Observação |
 |---|---|---|---|---|---|
-| (preencher a cada uso) | | | | | |
+| 2026-12-26 | API do Gemini (Nano Banana, pela nuvem do Claude) | chave do proxy | nada: as 3 imagens da Gil (prompts 1 a 3) | 0 | Plano gratuito com cota 0 em todos os modelos de imagem (`gemini-3-pro-image`, `3.1-flash-image`, `2.5-flash-image`, `3.1-flash-lite-image`): HTTP 429, `limit: 0`. Só funciona com faturamento no projeto da chave. |
+| 2026-12-26 | Higgsfield (conector) e Picsart (conector) | contas conectadas | nada | 0 | Saldo de 0,4 crédito no Higgsfield e 1 no Picsart. O usuário não vai comprar créditos no Higgsfield: não usar sem ele pedir. |
+| 2026-12-26 | Claude in Chrome | — | nada | 0 | Sessão na nuvem, sem a extensão. O PC não oferece pastas a sessões na nuvem. Gerar pelos sites exige uma sessão local no app Claude do PC, com o Chrome aberto. |

@@ -1,6 +1,6 @@
 ---
 name: video-flow-studio
-description: Produz vídeos (Reels, Shorts, YouTube) e personagens de IA recorrentes da DI PALLACIO com o método "referência → biblioteca de estilo → réplica → plano → geração", usando o Google Flow (Veo) para cenas filmadas, o Google AI Studio (Gemini) para analisar referências, narrar com voz humana (inclusive sotaque pernambucano) e gerar imagens (Nano Banana), e o Estúdio de Vídeo do repositório para textos, gráficos e montagem final. Use quando o usuário pedir "faz um vídeo", "Reels", "motion design", "usa o Flow", "usa o AI Studio", "copia o estilo deste vídeo", "voz humana/pernambucana", "personagem de IA", "avatar", "trocar a pessoa do vídeo", ou mandar um vídeo de referência.
+description: Produz vídeos (Reels, Shorts, YouTube) e personagens de IA recorrentes da DI PALLACIO com o método "referência → biblioteca de estilo → réplica → plano → geração", usando o Google Flow (Veo) para cenas filmadas, o Google AI Studio (Gemini) para analisar referências, narrar com voz humana (inclusive sotaque pernambucano) e gerar imagens (Nano Banana), o Estúdio de Vídeo do repositório para textos, gráficos e montagem final, e o artefato VIDEO (Estúdio de vídeo da Di Pallacio) para roteiro, elenco, créditos e aprendizados, pelo agente estudio-de-video. Use quando o usuário pedir "faz um vídeo", "Reels", "motion design", "usa o Flow", "usa o AI Studio", "copia o estilo deste vídeo", "voz humana/pernambucana", "personagem de IA", "avatar", "trocar a pessoa do vídeo", ou mandar um vídeo de referência.
 ---
 
 # Vídeo com Google Flow + AI Studio
@@ -17,6 +17,7 @@ dirige, e as "mãos" são:
 | Cenas filmadas | Google Flow · Veo | navegador logado na conta do escritório (`references/google-flow.md`) |
 | Texto, números, gráficos | Estúdio de Vídeo | `ferramentas/video/*` (render em código, sem crédito) |
 | Montagem e som | FFmpeg | `ferramentas/video/*/mix.py` |
+| Roteiro, elenco, créditos | Artefato VIDEO (nosso Estúdio de vídeo) | agente `estudio-de-video`, pelo banco do artefato (`references/estudio-artefato.md`) |
 
 **Conta:** use sempre a conta Google do escritório. O e-mail está na ficha desta skill na pasta
 CLAUDE do Drive. Antes de gerar no Flow ou criar chave no AI Studio, confira no avatar do canto
@@ -62,6 +63,18 @@ superior direito que é essa conta.
    para conferir a pronúncia.
 10. **Salvar o aprendizado.** Atualize `estilos/<nome>/ESTILO.md` com o que funcionou e o que deu
     errado, para o próximo vídeo sair mais barato e mais rápido.
+
+## Estúdio de vídeo (artefato VIDEO)
+
+Todo vídeo da Di Pallacio passa pelo nosso Estúdio de vídeo, o artefato VIDEO
+(https://claude.ai/artifact/BayMkHnhaoRtq3pU6pyRNh). O roteiro e as cenas ficam lá para o usuário ver a
+prévia, aprovar e copiar os prompts por cena. As fichas do elenco, os saldos por plataforma e os
+aprendizados também ficam lá. Delegue ao agente `estudio-de-video`. Ele lê e grava pelo banco do
+artefato, seguindo `references/estudio-artefato.md`:
+
+- Passo 6 (plano): grave o plano como projeto em `projetos/<id>` e peça a aprovação na aba Roteiro.
+- Passo 7 (geração): leia e anote os saldos em `config/creditos` e marque cada cena gerada.
+- Passo 10 (aprendizado): grave em `aprendizados`, além do `ESTILO.md`.
 
 ## Personagem de IA (apresentador fixo)
 
