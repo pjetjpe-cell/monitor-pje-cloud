@@ -35,8 +35,9 @@ Este projeto inclui skills especializadas. Use `/nome-da-skill` para invocar:
 
 | Skill | Descrição |
 |-------|-----------|
-| `/video-flow-studio` | Vídeos da DI PALLACIO: referência → biblioteca de estilo → réplica → plano → geração. Cenas no Google Flow (Veo), voz humana e imagens pelo Google AI Studio (Gemini TTS, Nano Banana), textos e montagem no Estúdio (`ferramentas/video/`) |
-| `/estudio-personagens` | Personagens fixos (Sara, Weiden, Gil, Luan e novos): cenas, continuação, ambientes, propaganda e voz, com ficha travada em `ferramentas/personagens/`. Agentes: `diretor-de-video` e `revisor-antialucinacao` |
+| `/video-flow-studio` | Estúdio único de vídeo: personagens fixos (Sara, Weiden, Gil, Luan e novos), continuação, edição sem crédito, legenda, cópia de estilo, voz, motion design e vídeo livre. Agentes: `pesquisador-de-video`, `diretor-de-video` e `revisor-antialucinacao` |
+
+Todo vídeo pronto é enviado na conversa, além de guardado no Drive. Se parou no meio, diga onde e o que falta.
 
 As três skills GAV se apoiam nos CLIs de `ferramentas/` (ver `ferramentas/README.md`), que
 fazem o trabalho mecânico de forma determinística e **conferem o resultado**
@@ -63,6 +64,7 @@ npm run lint       # Linter
 
 cd ferramentas && python3 testes/test_esteira.py   # Testes da esteira GAV
 cd ferramentas/personagens && python3 -m unittest test_personagens   # Fichas e validador de vídeo
+cd ferramentas/video && python3 -m unittest test_editar   # Montagem, legenda e cortes
 ```
 
 ## Contexto PJe

@@ -112,6 +112,7 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border:1px solid va
 .tema.todas .t-nome{font-size:18px}
 
 /* Vídeos da Di Pallacio */
+[hidden]{display:none!important}
 .videos{background:#0D2340;color:#F7F4EC;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .vd-elenco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:270px}
 .vd-p{position:relative;border:0;padding:0;background:#142F54;color:#F7F4EC;cursor:pointer;overflow:hidden;min-height:150px}
@@ -126,6 +127,7 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border:1px solid va
 .vd-c h2{font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.05}
 .vd-c label{font-size:14px;display:grid;gap:6px}
 .vd-c textarea{width:100%;min-height:76px;resize:vertical;font-size:16px;border-radius:12px;border:1px solid #3B5880;background:#081A31;color:#F7F4EC;padding:10px 12px}
+.vd-c select{width:100%;min-height:44px;font-size:16px;border-radius:12px;border:1px solid #3B5880;background:#081A31;color:#F7F4EC;padding:8px 12px}
 .vd-c textarea::placeholder{color:#A9B8CD}
 .vd-c :focus-visible,.vd-p:focus-visible{outline-color:#E0B062}
 .vd-c .bt{min-height:44px;background:transparent;border-color:#55719A;color:#F7F4EC}
@@ -393,7 +395,8 @@ details.guia-box summary{cursor:pointer;font-family:var(--f-display);font-weight
     <div class="vd-elenco" id="vd-elenco" role="group" aria-label="Personagens"></div>
     <div class="vd-c">
       <h2 id="h-videos">Vídeos da Di Pallacio</h2>
-      <label for="vd-pedido"><span>O que <span id="vd-quem">Sara</span> deve dizer ou mostrar</span><textarea id="vd-pedido" placeholder="Ex.: explica, na recepção, por que ler a cláusula de rescisão"></textarea></label>
+      <label for="vd-tarefa"><span>Tarefa</span><select id="vd-tarefa"></select></label>
+      <label for="vd-pedido"><span id="vd-rotulo">O que Sara deve dizer ou mostrar</span><textarea id="vd-pedido" placeholder="Ex.: explica, na recepção, por que ler a cláusula de rescisão"></textarea></label>
       <div class="linha-bts">
         <button type="button" class="bt forte" id="vd-pc">Fazer no PC</button>
         <button type="button" class="bt" id="vd-copiar">Copiar o pedido</button>
@@ -1300,18 +1303,35 @@ async function ativarAgy(){
 
 /* ---------- Vídeos da Di Pallacio ---------- */
 let vdElenco = [{id:"sara",nome:"Sara"},{id:"weiden",nome:"Weiden"},{id:"gil",nome:"Gil"},{id:"luan",nome:"Luan",falta:true}], vdSel = "sara", vdLivre = false;
+// personagem: a tarefa usa o elenco. vazio: pode seguir sem texto.
+const VD_TAREFAS = {
+  cena: { nome: "Criar vídeo novo", personagem: true, rotulo: q => `O que ${q} deve dizer ou mostrar`, dica: "Ex.: explica, na recepção, por que ler a cláusula de rescisão",
+    passos: "Monte e valide o plano, confira o saldo das plataformas e gere as cenas. Cada cena só vale depois do agente revisor-antialucinacao aprovar. Se o crédito acabar, siga na próxima plataforma da rota, na mesma cena." },
+  continuar: { nome: "Continuar vídeo que parou", personagem: true, vazio: "o último que parou", rotulo: () => "Qual vídeo continuar (vazio = o último)", dica: "Ex.: o da cláusula de rescisão",
+    passos: "Ache o plano em ferramentas/personagens/pedidos e no Drive, diga em que cena parou e continue dali. Não refaça cena já aprovada. Use o último quadro como primeiro quadro da próxima." },
+  editar: { nome: "Editar vídeo gravado (sem crédito)", rotulo: () => "Onde está o vídeo e o que fazer", dica: "Ex.: Downloads, gravação de hoje: cortar silêncios e legendar",
+    passos: "Siga references/edicao.md. Não altere o arquivo original: salve uma cópia nova. Não gere cena e não gaste crédito." },
+  estilo: { nome: "Copiar o estilo de um vídeo", rotulo: () => "Link do vídeo e o tema do nosso", dica: "Ex.: link + vídeo sobre taxa de manutenção",
+    passos: "Siga references/estilo.md. Mesmo estilo, ideia nova. Mostre o plano antes de gerar qualquer cena." },
+  aprender: { nome: "Aprender com um vídeo", rotulo: () => "Link do vídeo de dicas", dica: "Ex.: https://youtu.be/…",
+    passos: "Use o agente pesquisador-de-video. Se não conseguir assistir, me avise em vez de resumir pelo título. Mostre os achados e acrescente à skill os que servirem." }
+};
+let vdTarefa = "cena";
 function vdRender(){
   $("#vd-elenco").innerHTML = vdElenco.slice(0, 8).map(p => `<button type="button" class="vd-p" data-vd="${esc(p.id)}" aria-pressed="${!vdLivre && p.id === vdSel}">${/^data:image\//.test(p.foto || "") ? `<img src="${esc(p.foto)}" alt="">` : `<i aria-hidden="true">${esc(p.nome[0])}</i>`}<span>${esc(p.nome)}${p.falta ? "<small>Falta a foto</small>" : ""}</span></button>`).join("");
   const p = vdElenco.find(x => x.id === vdSel);
-  $("#vd-quem").textContent = vdLivre ? "o vídeo livre" : p.nome;
+  const k = VD_TAREFAS[vdTarefa];
+  $("#vd-rotulo").textContent = k.rotulo(vdLivre ? "o vídeo livre" : p.nome); $("#vd-pedido").placeholder = k.dica;
+  vdMsg(k.personagem ? "O pedido passa pela ficha do personagem e pelo revisor antialucinação antes de ficar pronto." : "Esta tarefa não usa personagem nem gasta crédito de vídeo sem você aprovar.");
+  $("#vd-tarefa").value = vdTarefa; $("#vd-livre").hidden = !k.personagem;
   $("#vd-livre").setAttribute("aria-pressed", String(vdLivre)); $("#vd-livre").textContent = vdLivre ? "Voltar ao elenco" : "Vídeo livre";
 }
 function vdMsg(t){ $("#vd-msg").textContent = t; }
 function vdPedido(){
-  const t = $("#vd-pedido").value.trim(), p = vdElenco.find(x => x.id === vdSel);
-  if (!t){ vdMsg("Escreva o que o vídeo deve mostrar."); $("#vd-pedido").focus(); return ""; }
-  if (!vdLivre && p.falta){ vdMsg(`${p.nome} ainda não tem foto de referência. Adicione no estúdio, em Novo personagem.`); return ""; }
-  return `Use a skill /estudio-personagens e o agente diretor-de-video.\n${vdLivre ? "Tipo: vídeo livre, sem personagem obrigatório." : `Personagem: ${p.nome} (${p.id}).`}\nPedido: ${t}\n\nMonte e valide o plano, confira o saldo das plataformas e gere as cenas. Cada cena só vale depois do agente revisor-antialucinacao aprovar. Se o crédito acabar, siga na próxima plataforma da rota, na mesma cena. Guarde no Drive, na pasta do personagem, em CENAS. Me pergunte só para publicar, pagar, apagar ou usar rosto ou voz de pessoa real pela primeira vez.`;
+  const k = VD_TAREFAS[vdTarefa], t = $("#vd-pedido").value.trim() || k.vazio || "", p = vdElenco.find(x => x.id === vdSel), com = k.personagem && !vdLivre;
+  if (!t){ vdMsg("Escreva o pedido no campo acima."); $("#vd-pedido").focus(); return ""; }
+  if (com && p.falta){ vdMsg(`${p.nome} ainda não tem foto de referência. Adicione no estúdio, em Novo personagem.`); return ""; }
+  return `Use a skill /video-flow-studio.\nTarefa: ${k.nome}.\n${com ? `Personagem: ${p.nome} (${p.id}).` : k.personagem ? "Tipo: vídeo livre, sem personagem obrigatório." : ""}\nPedido: ${t}\n\n${k.passos}\n${vdTarefa === "aprender" ? "" : "Guarde no Drive e termine mostrando na conversa o arquivo final, o que foi reprovado e o que não foi conferido. "}Me pergunte só para publicar, pagar, apagar ou usar rosto ou voz de pessoa real pela primeira vez.`.replace("\n\nPedido", "\nPedido");
 }
 async function vdNoPC(){
   const t = vdPedido(); if (!t) return;
@@ -1325,7 +1345,9 @@ async function vdNoPC(){
   } catch (e){ vdMsg(e && e.code === "tool_error" && PC_OFFLINE.test(String(e.message || "")) ? "O PC está sem o Commander. Ligue-o no cartão abaixo ou copie o pedido." : msgMcp(e, true)); }
   finally { bt.disabled = false; }
 }
-$("#vd-elenco").addEventListener("click", e => { const b = e.target.closest("[data-vd]"); if (b){ vdSel = b.dataset.vd; vdLivre = false; vdRender(); } });
+$("#vd-elenco").addEventListener("click", e => { const b = e.target.closest("[data-vd]"); if (b){ vdSel = b.dataset.vd; vdLivre = false; if (!VD_TAREFAS[vdTarefa].personagem) vdTarefa = "cena"; vdRender(); } });
+$("#vd-tarefa").innerHTML = Object.entries(VD_TAREFAS).map(([id, k]) => `<option value="${id}">${esc(k.nome)}</option>`).join("");
+$("#vd-tarefa").addEventListener("change", e => { vdTarefa = e.target.value; vdRender(); });
 $("#vd-livre").addEventListener("click", () => { vdLivre = !vdLivre; vdRender(); $("#vd-pedido").focus(); });
 $("#vd-pc").addEventListener("click", vdNoPC);
 $("#vd-copiar").addEventListener("click", () => { const t = vdPedido(); if (t) copiar(t, "Pedido copiado. Cole no Claude."); });

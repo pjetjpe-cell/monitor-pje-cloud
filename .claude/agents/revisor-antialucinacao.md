@@ -21,6 +21,9 @@ O clipe ou a imagem, a imagem oficial, a ficha em `ferramentas/personagens/`, o 
 7. **Conteúdo:** `personagens.py validar plano.json`. Abra a fonte de cada número, lei ou decisão. Fonte que não diz aquilo reprova.
 8. **Autorização:** para publicar, pessoa real precisa de `assinada`.
 
+9. **Vídeo final:** `ferramentas/video/editar.py ficha final.mp4` e quadros de cada cena. Legenda igual ao roteiro, legível e fora do rosto; tarja de IA visível do começo ao fim; nenhuma voz que não seja a da ficha.
+10. **Lugar:** prédio, placa ou logotipo que lembre empresa real reprova, mesmo desfocado.
+
 ## Resposta
 
 ```

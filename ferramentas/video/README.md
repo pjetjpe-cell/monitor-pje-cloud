@@ -18,6 +18,10 @@ node render.mjs --projeto <pasta> --fontes <pasta> --stills <pasta-de-imagens>  
 Precisa de `playwright` (ou `PLAYWRIGHT_PATH`) e `ffmpeg`.
 Publicidade de advocacia: Provimento 205/2021 da OAB. Sem gratuidade como captação, promessa de resultado ou caso concreto.
 
+## Edição sem crédito (`editar.py`)
+
+`montar` junta os clipes do plano com legenda e tarja de IA; `silencio` corta pausas; `vertical` põe vídeo deitado em 9:16. Só precisa de ffmpeg. Testes: `python3 -m unittest test_editar`.
+
 ## Vídeos renderizados a partir do Estúdio de Vídeo
 
 O Estúdio (`ferramentas/artefato/estudio-video.html`) desenha cada cena em canvas.
@@ -81,5 +85,5 @@ node render.mjs "$PWD/black-november.html" projeto20.json mudo20.mp4
 
 ## Personagens
 
-Vídeos com Sara, Weiden, Gil e outros usam a skill `/estudio-personagens`. A ficha, o validador e a medida de emenda ficam em `ferramentas/personagens/`.
+Vídeos com Sara, Weiden, Gil e outros usam a skill `/video-flow-studio`. A ficha, o validador e a medida de emenda ficam em `ferramentas/personagens/`.
 Mudou o `elenco.json`? Rode `python3 personagens.py pagina` para atualizar as regras do Estúdio.

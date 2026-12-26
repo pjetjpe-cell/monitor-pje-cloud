@@ -27,6 +27,8 @@ function validar(plano) {
         if (!temFicha(p)) b(`${p.nome} não tem imagem de referência; a IA inventaria o rosto`);
         const t = ['acao', 'ambiente', 'roupa', 'visual'].map(x => c[x] || '').join(' ');
         (p.contradiz || []).forEach(x => { const m = achou(x, t); if (m) b(`contradiz a ficha de ${p.nome}: “${m}”`); });
+        if (c.traje && !(p.trajes || {})[c.traje]) b(`${p.nome} não tem o traje “${c.traje}” na ficha`);
+        [...(regras.cenario_real || []).map(x => [x, t]), ...(p.nao_dizer || []).map(x => [x, fala])].forEach(([x, onde]) => { const m = achou(x.re, onde); if (m) b(`“${m}”: ${x.motivo}`); });
         if (!String(c.ambiente || '').trim()) b('falta o ambiente; sem ele a IA inventa o cenário');
         if (!String(c.acao || '').trim()) b('falta a ação');
         if (dur > regras.duracao_max) b(`${dur} s passa do limite de ${regras.duracao_max} s por clipe; divida e use a continuação`);
@@ -39,7 +41,7 @@ function validar(plano) {
     if (!String(c.fonte || '').trim()) regras.exige_fonte.forEach(x => { const m = achou(x.re, fala); if (m) b(`“${m}”: ${x.motivo}`); });
     if (c.continua) {
       if (!ant) b('a primeira cena não pode ser continuação');
-      else { if (ant.personagem !== c.personagem) b('continuação com outro personagem: use corte'); if (String(ant.ambiente || '').trim().toLowerCase() !== String(c.ambiente || '').trim().toLowerCase()) b('continuação com outro ambiente: use corte'); }
+      else { if (ant.personagem !== c.personagem) b('continuação com outro personagem: use corte'); if ((ant.traje || '') !== (c.traje || '')) b('continuação com outra roupa: use corte'); if (String(ant.ambiente || '').trim().toLowerCase() !== String(c.ambiente || '').trim().toLowerCase()) b('continuação com outro ambiente: use corte'); }
     }
     ant = c;
   });
@@ -47,9 +49,10 @@ function validar(plano) {
 }
 function promptCena(c, formato) {
   const p = pers(c.personagem); if (!temFicha(p)) return '';
+  const tr = c.traje && (p.trajes || {})[c.traje], looks = p.travas.filter(t => !tr || !tr.troca.includes(t.id)).map(t => t.en).concat(tr ? [tr.en] : []);
   const L = [`Vertical ${formato}, photorealistic, ${Math.round(c.duracao)} seconds.`.replace('Vertical 16:9', 'Horizontal 16:9')];
   if (c.continua) L.push('START FRAME: use the attached last frame of the previous clip as the exact first frame. Continue the same shot: same position, light, lens and background; no cut.');
-  L.push('REFERENCE: the attached image is the only source for the face. Keep the identity exactly the same.', `CHARACTER (locked, do not change): ${p.identidade_en}, ${p.travas.map(t => t.en).join(', ')}.`, `SETTING: ${c.ambiente}.`, `ACTION: ${c.acao}.`, `CAMERA: ${c.camera || 'static medium shot'}.`);
+  L.push('REFERENCE: the attached image is the only source for the face. Keep the identity exactly the same.', `CHARACTER (locked, do not change): ${p.identidade_en}, ${looks.join(', ')}.`, `SETTING: ${c.ambiente}.`, `ACTION: ${c.acao}.`, `CAMERA: ${c.camera || 'static medium shot'}.`);
   if (c.fala) L.push(`SPEECH: says in Brazilian Portuguese, natural Recife accent, exact words only, natural lip sync: "${c.fala}"`);
   L.push(`AVOID: ${NEG}.`); return L.join('\n');
 }
@@ -215,7 +218,7 @@ REGRAS:\n- Cada cena com personagem dura no máximo ${R.regras.duracao_max} segu
   $('#pg-parar').hidden = true; $('#pg-montar').disabled = false;
 }
 function pedidoExecucao(p) {
-  return `Use a skill /estudio-personagens e o agente diretor-de-video.\nGere o vídeo abaixo${parou(p) ? `, a partir da cena ${parou(p)}` : ''}. Projeto "${p.nome}" (id ${p.id}) do Estúdio de Vídeo.\nCada cena só vale depois do agente revisor-antialucinacao aprovar. Guarde os clipes no Drive, na pasta do personagem, em CENAS.\nPlataformas com saldo, em ordem: ${rota('fala').map(x => x.nome).join(', ') || 'nenhuma; avise antes de seguir'}.\nNão publique, não compre e não apague nada sem me perguntar.\n\n${JSON.stringify({ titulo: p.nome, formato: p.formato, livre: !!p.livre, cenas: p.cenas.map(c => ({ personagem: c.personagem, ambiente: c.ambiente, acao: c.acao, fala: c.fala, duracao: c.duracao, camera: c.camera, continua: !!c.continua, fonte: c.fonte, tela: c.titulo, aprovada: !!c.gerada })) }, null, 1)}`;
+  return `Use a skill /video-flow-studio e o agente diretor-de-video.\nGere o vídeo abaixo${parou(p) ? `, a partir da cena ${parou(p)}` : ''}. Projeto "${p.nome}" (id ${p.id}) do Estúdio de Vídeo.\nCada cena só vale depois do agente revisor-antialucinacao aprovar. Guarde os clipes no Drive, na pasta do personagem, em CENAS.\nPlataformas com saldo, em ordem: ${rota('fala').map(x => x.nome).join(', ') || 'nenhuma; avise antes de seguir'}.\nNão publique, não compre e não apague nada sem me perguntar.\n\n${JSON.stringify({ titulo: p.nome, formato: p.formato, livre: !!p.livre, cenas: p.cenas.map(c => ({ personagem: c.personagem, ambiente: c.ambiente, acao: c.acao, fala: c.fala, duracao: c.duracao, camera: c.camera, continua: !!c.continua, fonte: c.fonte, tela: c.titulo, aprovada: !!c.gerada })) }, null, 1)}`;
 }
 
 // ---------- revisor ----------
@@ -272,7 +275,7 @@ async function revisar() {
 async function aprender() {
   const t = $('#ap-tema').value.trim(); if (!t) return diz('#ap-msg', 'Escreva um assunto ou cole um link.', 1);
   if (/^https?:\/\//i.test(t)) { // a página não abre vídeos; quem assiste é o Gemini ou o navegador do usuário
-    E.copiar(`Use a skill /estudio-personagens, seção "Aprender com o YouTube". Assista a ${t} e guarde o que serve na coleção aprendizados do Estúdio de Vídeo. Se não conseguir assistir, me avise em vez de resumir pelo título.`, $('#ap-msg'));
+    E.copiar(`Use a skill /video-flow-studio, seção "Aprender com o YouTube". Assista a ${t} e guarde o que serve na coleção aprendizados do Estúdio de Vídeo. Se não conseguir assistir, me avise em vez de resumir pelo título.`, $('#ap-msg'));
     return void setTimeout(() => diz('#ap-msg', 'Pedido copiado. Cole no Claude: ele assiste ao vídeo e guarda aqui.'), 3600);
   }
   if (!V.sample || !V.busca) return diz('#ap-msg', 'A pesquisa na internet não está liberada nesta página.', 1);
@@ -330,7 +333,7 @@ aba.addEventListener('click', e => {
   else if (d.tirar) V.db && V.db.collection('aprendizados').doc(d.tirar).delete().catch(() => diz('#ap-msg', 'Não consegui remover.', 1));
   else ({ 'pg-montar': montar, 'pg-parar': () => V.ctl && V.ctl.abort(), 'rv-ir': revisar, 'ap-ir': aprender, 'fi-salvar': salvarFicha, 'nv-ler': lerNovo, 'nv-salvar': salvarNovo,
     'nv-sair': () => { V.novo = null; renderFicha(); }, 'pl-story': () => E.mostrarAba('roteiro'), 'pl-exec': () => E.copiar(pedidoExecucao(E.ativo()), $('#pl-msg')),
-    'fi-pedir': () => { const p = pers(V.sel); E.copiar(`Use a skill /estudio-personagens, seção Voz. Crie amostras de voz para ${p.nome}. Direção: ${$('#fi-dir').value.trim() || 'a definir comigo'}. ${(p.autorizacao || {}).situacao === 'assinada' ? 'O termo de voz está assinado.' : 'Use só voz sintética: não há termo de voz assinado.'} Guarde as amostras no Drive, na pasta do personagem, e me mande para escolher.`, $('#fi-msg')); },
+    'fi-pedir': () => { const p = pers(V.sel); E.copiar(`Use a skill /video-flow-studio, seção Voz. Crie amostras de voz para ${p.nome}. Direção: ${$('#fi-dir').value.trim() || 'a definir comigo'}. ${(p.autorizacao || {}).situacao === 'assinada' ? 'O termo de voz está assinado.' : 'Use só voz sintética: não há termo de voz assinado.'} Guarde as amostras no Drive, na pasta do personagem, e me mande para escolher.`, $('#fi-msg')); },
     'rv-ultimo': () => ultimo.toBlob(b => V.down.save({ filename: 'ultimo-quadro.png', data: b }).catch(() => {}), 'image/png') }[t.id] || (() => {}))();
 });
 aba.addEventListener('input', e => {

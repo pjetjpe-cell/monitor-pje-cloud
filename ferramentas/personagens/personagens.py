@@ -15,9 +15,18 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 NEGATIVO = 'no text, no captions, no logos, no watermark, no extra people, no extra fingers, no face morphing'
 
 
+def juntar(pub, priv):
+    """A cópia privada só acrescenta IDs, autorização e voz. Regra e aparência valem sempre as da ficha pública."""
+    do = {p['id']: p for p in priv.get('personagens', [])}
+    ps = [{**do.pop(p['id'], {}), **p, **{k: v for k, v in do_.items() if k in ('autorizacao', 'voz')}} for p in pub['personagens'] for do_ in [do.get(p['id'], {})]]
+    return {**priv, **pub, 'personagens': ps + list(do.values())}
+
+
 def carregar(caminho=None):
-    local = os.path.join(AQUI, 'elenco.local.json')  # versão privada, com os IDs do Drive
-    with open(caminho or (local if os.path.exists(local) else os.path.join(AQUI, 'elenco.json')), encoding='utf8') as f: return json.load(f)
+    ler = lambda c: json.load(open(c, encoding='utf8'))
+    if caminho: return ler(caminho)
+    el, local = ler(os.path.join(AQUI, 'elenco.json')), os.path.join(AQUI, 'elenco.local.json')
+    return juntar(el, ler(local)) if os.path.exists(local) else el
 
 
 def achar(el, pid):
@@ -26,12 +35,15 @@ def achar(el, pid):
     return p
 
 
-def prompt_cena(p, acao, ambiente, fala='', camera='static medium shot', duracao=8, formato='9:16', continua=False):
+def prompt_cena(p, acao, ambiente, fala='', camera='static medium shot', duracao=8, formato='9:16', continua=False, traje=''):
     if not p['travas']: raise ValueError(f"{p['nome']} não tem referência: crie a ficha antes de gerar cena")
     L = [f"{'Horizontal' if formato == '16:9' else 'Vertical'} {formato}, photorealistic, {duracao} seconds."]
     if continua: L.append('START FRAME: use the attached last frame of the previous clip as the exact first frame. Continue the same shot: same position, light, lens and background; no cut.')
     L.append('REFERENCE: the attached image is the only source for the face. Keep the identity exactly the same.')
-    L.append(f"CHARACTER (locked, do not change): {p['identidade_en']}, " + ', '.join(t['en'] for t in p['travas']) + '.')
+    tr = (p.get('trajes') or {}).get(traje) if traje else None
+    if traje and not tr: raise ValueError(f"{p['nome']} não tem o traje “{traje}” na ficha")
+    looks = [t['en'] for t in p['travas'] if not tr or t['id'] not in tr['troca']] + ([tr['en']] if tr else [])
+    L.append(f"CHARACTER (locked, do not change): {p['identidade_en']}, " + ', '.join(looks) + '.')
     L += [f'SETTING: {ambiente}.', f'ACTION: {acao}.', f'CAMERA: {camera}.']
     if fala: L.append(f'SPEECH: says in Brazilian Portuguese, natural Recife accent, exact words only, natural lip sync: "{fala}"')
     L.append(f'AVOID: {NEGATIVO}.')
@@ -56,6 +68,10 @@ def validar(plano, el):
             for rx in p['contradiz']:
                 m = re.search(rx, txt, re.I)
                 if m: b(f"contradiz a ficha de {p['nome']}: “{m.group(0)}”")
+            if c.get('traje') and c['traje'] not in (p.get('trajes') or {}): b(f"{p['nome']} não tem o traje “{c['traje']}” na ficha")
+            for x, onde in [(x, txt) for x in R.get('cenario_real', [])] + [(x, fala) for x in p.get('nao_dizer', [])]:
+                m = re.search(x['re'], onde, re.I)
+                if m: b(f"“{m.group(0)}”: {x['motivo']}")
             if not (c.get('ambiente') or '').strip(): b('falta o ambiente; sem ele a IA inventa o cenário')
             if not (c.get('acao') or '').strip(): b('falta a ação')
             if dur > R['duracao_max']: b(f"{dur:g} s passa do limite de {R['duracao_max']} s por clipe; divida e use a continuação")
@@ -75,6 +91,7 @@ def validar(plano, el):
             if ant is None: b('a primeira cena não pode ser continuação')
             else:
                 if ant.get('personagem') != c.get('personagem'): b('continuação com outro personagem: use corte')
+                if (ant.get('traje') or '') != (c.get('traje') or ''): b('continuação com outra roupa: use corte')
                 if (ant.get('ambiente') or '').strip().lower() != (c.get('ambiente') or '').strip().lower(): b('continuação com outro ambiente: use corte')
         ant = c
     return r
@@ -145,7 +162,7 @@ def main():
         if a.c == 'validar': print(f"APROVADO: {len(pl['cenas'])} cena(s).")
         else:
             for i, c in enumerate(pl['cenas'], 1):
-                if c.get('personagem'): print(f"## Cena {i}\n{prompt_cena(achar(el, c['personagem']), c['acao'], c['ambiente'], c.get('fala', ''), c.get('camera') or 'static medium shot', int(c['duracao']), pl.get('formato', '9:16'), bool(c.get('continua')))}\n")
+                if c.get('personagem'): print(f"## Cena {i}\n{prompt_cena(achar(el, c['personagem']), c['acao'], c['ambiente'], c.get('fala', ''), c.get('camera') or 'static medium shot', int(c['duracao']), pl.get('formato', '9:16'), bool(c.get('continua')), c.get('traje') or '')}\n")
                 else: print(f"## Cena {i}\n(sem personagem: gerar em código no Estúdio) {c.get('visual') or c.get('acao') or ''}\n")
     elif a.c == 'quadros': print('\n'.join(quadros(a.video, a.saida)))
     elif a.c == 'emenda': r = emenda(a.a, a.b); print(json.dumps(r, ensure_ascii=False)); return int(r['veredito'] == 'quebrada')

@@ -1,11 +1,11 @@
 {
  "versao": 1,
- "atualizado": "2026-12-25",
+ "atualizado": "2026-12-26",
  "personagens": [
   {
    "id": "sara",
    "nome": "Sara",
-   "papel": "Assistente virtual do escritório",
+   "papel": "Apresentadora virtual do escritório",
    "situacao": "pronta",
    "fonte": "Ficha da avatar virtual",
    "travas": [
@@ -56,7 +56,7 @@
     "fundo azul-marinho com bege"
    ],
    "tom": "Meiga, acolhedora e clara; fala com calma e em linguagem simples.",
-   "apresenta_como": "assistente virtual (IA) do escritório; não dá parecer jurídico e encaminha a um advogado",
+   "apresenta_como": "\"Sou a Sara\"; não diz \"assistente virtual\" no vídeo (a tarja \"Personagem criado com IA\" já informa), não dá parecer jurídico e encaminha a um advogado",
    "voz": {
     "tipo": "sintetica",
     "motor": "higgsfield",
@@ -68,6 +68,26 @@
    "autorizacao": {
     "tipo": "virtual",
     "situacao": "virtual"
+   },
+   "nao_dizer": [
+    {
+     "re": "assistente virtual",
+     "motivo": "preferência do escritório: diga “Sou a Sara”; a tarja já informa que é IA"
+    },
+    {
+     "re": "\\bsou (advogada|doutora|dra)\\b",
+     "motivo": "personagem de IA não pode se passar por advogada"
+    }
+   ],
+   "trajes": {
+    "fim_de_semana": {
+     "pt": "boné de corrida preto de aba normal, camiseta esportiva branca e shorts de corrida preto",
+     "en": "plain black running cap with a normal curved brim, white sports t-shirt, black running shorts, no logos",
+     "troca": [
+      "blazer",
+      "camisa"
+     ]
+    }
    }
   },
   {
@@ -195,7 +215,13 @@
    "autorizacao": {
     "tipo": "virtual",
     "situacao": "virtual"
-   }
+   },
+   "nao_dizer": [
+    {
+     "re": "\\bsou (advogada|doutora|dra)\\b",
+     "motivo": "personagem de IA não pode se passar por advogada"
+    }
+   ]
   },
   {
    "id": "luan",
@@ -259,6 +285,12 @@
    {
     "re": "\\b(stj|stf|tribunal|justi[çc]a) (decidiu|entende|garante|determinou)",
     "motivo": "decisão citada sem fonte"
+   }
+  ],
+  "cenario_real": [
+   {
+    "re": "\\b(porto 2 life|porto alto|gav( resorts)?|jeriqui[áa]|oikos|maragogi)\\b",
+    "motivo": "lugar ou empresa real: pareceria que o personagem esteve lá ou fala por ela. Use cenário fictício, sem nome nem logotipo"
    }
   ]
  },

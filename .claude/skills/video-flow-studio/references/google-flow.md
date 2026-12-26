@@ -44,3 +44,16 @@ de 8 s e, nos modelos atuais, com som; tiramos o som deles na montagem quando h�
 
 Créditos e modelos mudam com o plano da conta (gratuito, Google AI Pro, Ultra). Não presuma
 valores: leia na tela e informe o usuário antes de um lote grande.
+
+## Aprendido na prática
+
+- Clique na caixa do pedido e espere ela esvaziar antes do próximo envio; senão os textos se misturam.
+- Janela baixa joga o texto na busca: use uma janela com pelo menos 1100 px de altura.
+- "Falha ao gerar áudio" aparece em cena que sugere conversa. Escreva: `no speech. Audio: quiet room tone, nobody talks`.
+- Download que ficou `.tmp`: confira com `editar.py ficha` antes de usar.
+- Clipe com tarja preta: `montar` já corta para preencher a tela.
+- Referência de vídeo: até 10 s. Teste no modelo rápido; o de maior qualidade só na versão final.
+- A imagem inicial pesa mais que o texto. Se a primeira saída veio ruim, troque a imagem antes de repetir o pedido.
+- Refaça só a cena ruim, nunca o vídeo todo.
+- O Veo pode voltar ao quadro inicial, em fusão, no último meio segundo. Olhe os quadros finais e corte antes disso (`ffmpeg -t 7.45`). No pedido: `single continuous take, no dissolve, no loop transition; end on a stable clean frame`.
+- No modo Frames não dá para anexar a imagem oficial junto. O primeiro quadro carrega a identidade, então ele precisa já ter sido aprovado contra a oficial. O rosto afina um pouco a cada continuação: depois de 2 seguidas, recomece de uma imagem aprovada.

@@ -1,5 +1,5 @@
 import os, subprocess, tempfile, unittest
-from personagens import PAGINA, pagina, carregar, achar, prompt_cena, validar, rota, emenda
+from personagens import juntar, PAGINA, pagina, carregar, achar, prompt_cena, validar, rota, emenda
 EL = carregar()
 def c(**k): return {**dict(personagem='sara', acao='smiles', ambiente='recepção clara', fala='Olá, eu sou a Sara.', duracao=6), **k}
 def bloq(*cs): return ' | '.join(m for n, i, m in validar({'cenas': list(cs)}, EL) if n == 'bloqueio')
@@ -37,6 +37,15 @@ class T(unittest.TestCase):
     def test_livre_e_oculos(self):
         f = c(fala='A entrada é gratuita'); self.assertEqual([x for x in validar({'livre': True, 'cenas': [f]}, EL) if x[0] == 'bloqueio'], [])
         self.assertIn('contradiz', bloq(c(acao='ajusta os óculos'))); self.assertEqual(bloq(c(acao='sem óculos, acena')), '')
+    def test_sara_e_cenario(self):
+        self.assertIn('Sou a Sara', bloq(c(fala='Oi, sou a Sara, assistente virtual.'))); self.assertIn('advogada', bloq(c(fala='Eu sou advogada.')))
+        self.assertIn('fictício', bloq(c(ambiente='piscina do Porto 2 Life'))); self.assertEqual(bloq(c(ambiente='resort de praia fictício')), '')
+    def test_traje(self):
+        t = prompt_cena(achar(EL, 'sara'), 'x', 'y', traje='fim_de_semana'); self.assertIn('running cap', t); self.assertNotIn('blazer', t); self.assertIn('blue eyes', t)
+        self.assertIn('não tem o traje', bloq(c(traje='gala'))); self.assertIn('outra roupa', bloq(c(), c(continua=True, traje='fim_de_semana'))); self.assertEqual(bloq(c(traje='fim_de_semana')), '')
+    def test_copia_privada_antiga(self):
+        r = juntar({'regras': 'nova', 'personagens': [{'id': 'a', 'tom': 'novo', 'voz': 1}]}, {'regras': 'velha', 'personagens': [{'id': 'a', 'tom': 'velho', 'voz': 2, 'drive': 'x'}, {'id': 'b'}]})
+        self.assertEqual(r, {'regras': 'nova', 'personagens': [{'id': 'a', 'tom': 'novo', 'voz': 2, 'drive': 'x'}, {'id': 'b'}]})
     def test_pagina_em_dia(self): self.assertEqual(open(PAGINA, encoding='utf8').read(), pagina())
     def test_rota(self):
         ok, fora = rota(EL, 'fala', {'vids': 0}); self.assertEqual(ok[0][0]['id'], 'flow'); self.assertEqual(fora[0][0]['id'], 'vids')
